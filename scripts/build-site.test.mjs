@@ -198,7 +198,7 @@ test("builds a self-contained static site with every current route", async () =>
     assert.match(booking, /src="\.\.\/images\/brand\/photography\/christmas\/christmas-baby\.jpg"[^>]*\/>[\s\S]*?<strong>Signature<\/strong>/);
     assert.match(booking, /src="\.\.\/images\/brand\/photography\/christmas\/christmas-160\.jpg"[^>]*\/>[\s\S]*?<strong>Grand<\/strong>/);
     assert.match(booking, /<iframe[^>]+name="booking-calendar"[^>]+src="https:\/\/cal\.com\/atipic-concept-qwospx\/craciun-little\?embed=true&amp;attendeePhoneNumber=%2B40"/);
-    for (const [slug, title, duration] of [["craciun-little", "Little", "1 oră"], ["craciun-signature", "Signature", "2 ore"], ["craciun-grand", "Grand", "3 ore"]]) {
+    for (const [slug, title, duration] of [["craciun-little", "Little", "45 min"], ["craciun-signature", "Signature", "1 h 20 min"], ["craciun-grand", "Grand", "2 h"]]) {
         assert.match(booking, new RegExp(`href="https://cal\\.com/atipic-concept-qwospx/${slug}\\?embed=true&amp;attendeePhoneNumber=%2B40" target="booking-calendar"`));
         assert.match(booking, new RegExp(`href="https://cal\\.com/atipic-concept-qwospx/${slug}\\?attendeePhoneNumber=%2B40" target="_blank"`));
         assert.match(booking, new RegExp(`${duration}</span><strong>${title}</strong>`));

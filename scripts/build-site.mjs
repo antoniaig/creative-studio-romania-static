@@ -11,9 +11,9 @@ const stylesheetVersion = createHash("sha256")
     .digest("hex")
     .slice(0, 12);
 const bookingSessions = [
-    { title: "Little", duration: "1 oră", description: "Ședință foto de Crăciun.", image: "christmas/christmas-pet-portrait", slug: "craciun-little" },
-    { title: "Signature", duration: "2 ore", description: "Ședință foto de Crăciun.", image: "christmas/christmas-baby", slug: "craciun-signature" },
-    { title: "Grand", duration: "3 ore", description: "Ședință foto de Crăciun.", image: "christmas/christmas-160", slug: "craciun-grand" }
+    { title: "Little", duration: "45 min", description: "Ședință foto de Crăciun.", image: "christmas/christmas-pet-portrait", slug: "craciun-little" },
+    { title: "Signature", duration: "1 h 20 min", description: "Ședință foto de Crăciun.", image: "christmas/christmas-baby", slug: "craciun-signature" },
+    { title: "Grand", duration: "2 h", description: "Ședință foto de Crăciun.", image: "christmas/christmas-160", slug: "craciun-grand" }
 ];
 const bookingBaseUrl = "https://cal.com/atipic-concept-qwospx";
 const christmas2025 = [
@@ -628,7 +628,7 @@ function bookingPage() {
                 <p class="eyebrow eyebrow--dark">UN MOMENT PENTRU TINE</p>
                 <h2>Alege ziua <em>potrivită.</em></h2>
             </div>
-            <p>Alege ședința, apoi selectează un interval disponibil în calendar.</p>
+            <p>Alege ședința, apoi selectează un interval disponibil în calendar. Intervalul rezervat include timp suplimentar față de durata ședinței.</p>
         </div>
         <div class="booking-calendar__frame" id="calendar">
             <iframe class="booking-calendar" name="booking-calendar" src="${escapeHtml(bookingSessionUrl(bookingSessions[0].slug, { embed: true }))}" title="Programări foto în Cal.com" loading="lazy"></iframe>

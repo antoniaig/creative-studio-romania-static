@@ -62,6 +62,8 @@ variables in the Vercel project settings, then redeploy.
   Signature and Grand packages. Availability, duration, booking fields and
   cancellations are managed in Cal.com, with Google Calendar connected; no
   custom booking backend or online payments are included.
+  The displayed shoot durations are 45 minutes, 1 hour 20 minutes and 2 hours;
+  the corresponding Cal.com reservations block 1, 2 and 3 hours respectively.
 
 Homepage and listing imagery includes temporary, low-resolution reference
 crops. Replace them with the studio's original, licensed high-resolution
