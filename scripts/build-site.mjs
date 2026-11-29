@@ -203,6 +203,7 @@ function header(prefix, isHome) {
             <span class="brand-mark" aria-hidden="true"><img src="${root}images/brand/home/gabriela-initial.png" alt=""/></span>
             <span class="brand-name">ZVON<small>STUDIO</small></span>
         </a>
+        ${isHome ? `<p class="brand-tagline eyebrow">AN INDEPENDENT CREATIVE HOUSE · ROMANIA</p>` : ""}
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open navigation">
             <span></span><span></span>
         </button>
@@ -271,7 +272,7 @@ function footer(prefix) {
                 <span class="brand-name">ZVON<small>STUDIO</small></span>
             </a>
             <p>Two creative worlds.<br/>One thoughtful point of view.</p>
-            <span class="footer-location">ROMANIA · AVAILABLE WORLDWIDE</span>
+            <span class="footer-location">ROMANIA</span>
         </div>
         <div class="footer-column">
             <p class="footer-label">EXPLORE</p>

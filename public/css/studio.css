@@ -50,6 +50,7 @@ img { display: block; max-width: 100%; }
 .brand-mark img { width: auto; height: 54px; }
 .brand-name { font: 17px/1.1 var(--serif); letter-spacing: .23em; white-space: nowrap; }
 .brand-name small { display: block; margin-top: 8px; text-align: center; font: 10px var(--sans); letter-spacing: .3em; }
+.brand-tagline { display: none; }
 .nav-menu { display: flex; flex: 1; align-items: center; justify-content: flex-end; gap: clamp(20px, 3vw, 52px); }
 .nav-link, .nav-dropdown summary { font-size: 12px; letter-spacing: .1em; white-space: nowrap; }
 .nav-link, .nav-dropdown__menu a, .text-link, .footer-column a { position: relative; }
@@ -286,7 +287,9 @@ img { display: block; max-width: 100%; }
     .christmas-years { gap: 8px; }
     .christmas-years a { padding: 6px 18px; font-size: 13px; }
     .brand-name { font-size: 13px; }
-    .hero-copy > .eyebrow { font-size: 8px; }
+    .site-header--home .nav-shell { position: relative; }
+    .brand-tagline { display: block; position: absolute; top: calc(50% + 28px); left: 0; font-size: 8px; }
+    .hero-copy > .eyebrow { display: none; }
     .home-hero, .hero-inner { min-height: max(800px, 100vh); min-height: max(800px, 100svh); }
     .home-page::before { background-position: center, 45% center; }
     .home-veil__fabric { width: calc(55% + 17vh); width: calc(55% + 17svh); opacity: .7; animation-name: veil-breeze-mobile; animation-duration: 22s; }
