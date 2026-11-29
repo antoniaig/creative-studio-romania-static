@@ -568,7 +568,7 @@ function christmasGalleryPage() {
         ${christmasBookingLink()}
     </section>
     <nav class="christmas-years content-section" aria-label="Alege ediția de Crăciun">
-        ${[...christmasEditions].reverse().map(({ year }) => `<a href="#craciun-${year}">${year}</a>`).join("\n        ")}
+        ${christmasEditions.map(({ year }) => `<a href="#craciun-${year}">${year}</a>`).join("\n        ")}
     </nav>
     <div class="christmas-gallery content-section">
         ${christmasEditions.map(christmasEditionSection).join("\n        ")}
@@ -630,7 +630,7 @@ function bookingPage() {
                 <p class="eyebrow eyebrow--dark">UN MOMENT PENTRU TINE</p>
                 <h2>Alege ziua <em>potrivită.</em></h2>
             </div>
-            <p>Alege ședința, apoi selectează un interval disponibil în calendar. Intervalul rezervat include timp suplimentar față de durata ședinței.</p>
+            <p>Alege ședința, apoi selectează un interval disponibil în calendar.</p>
         </div>
         <div class="booking-calendar__frame" id="calendar">
             <iframe class="booking-calendar" name="booking-calendar" src="${escapeHtml(bookingSessionUrl(bookingSessions[0].slug, { embed: true }))}" title="Programări foto în Cal.com" loading="lazy"></iframe>
