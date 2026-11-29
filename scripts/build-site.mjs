@@ -15,7 +15,7 @@ const bookingSessions = [
     { title: "Signature", duration: "2 ore", description: "Ședință foto de Crăciun.", image: "christmas/christmas-baby", slug: "craciun-signature" },
     { title: "Grand", duration: "3 ore", description: "Ședință foto de Crăciun.", image: "christmas/christmas-160", slug: "craciun-grand" }
 ];
-const bookingBaseUrl = "https://cal.com/antonia-ghiliman-p1v0nm";
+const bookingBaseUrl = "https://cal.com/atipic-concept-qwospx";
 const christmas2025 = [
     { photo: "christmas-06.jpg", alt: "Fetiță lângă șemineul decorat de Crăciun", width: 1200, height: 1800 },
     { photo: "craciun-113.jpg", alt: "Tată ridicând un copil îmbrăcat în roșu lângă brad", width: 1067, height: 1600 },
