@@ -288,7 +288,9 @@ img { display: block; max-width: 100%; }
     .christmas-years a { padding: 6px 18px; font-size: 13px; }
     .brand-name { font-size: 13px; }
     .site-header--home .nav-shell { gap: 8px; }
-    .brand-tagline { display: block; max-width: 160px; margin-top: 5px; font: 8px/1.3 var(--sans); letter-spacing: .06em; white-space: normal; }
+    .site-header--home .brand-name { font-size: 17px; }
+    .site-header--home .brand-name small { width: 5em; }
+    .brand-tagline { display: block; max-width: 160px; margin-top: 8px; text-align: right; font: 8px/1.3 var(--sans); letter-spacing: .06em; white-space: normal; }
     .hero-copy > .eyebrow { display: none; }
     .home-hero, .hero-inner { min-height: max(800px, 100vh); min-height: max(800px, 100svh); }
     .home-page::before { background-position: center, 45% center; }
