@@ -199,9 +199,9 @@ function header(prefix, isHome) {
     return `
 <header class="site-header${isHome ? " site-header--home" : ""}">
     <nav class="nav-shell" aria-label="Primary navigation">
-        <a class="brand" href="${root}" aria-label="Creative Studio Romania home">
+        <a class="brand" href="${root}" aria-label="Zvon Studio home">
             <span class="brand-mark" aria-hidden="true"><img src="${root}images/brand/home/gabriela-initial.png" alt=""/></span>
-            <span class="brand-name">CREATIVE STUDIO<small>ROMANIA</small></span>
+            <span class="brand-name">ZVON<small>STUDIO</small></span>
         </a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open navigation">
             <span></span><span></span>
@@ -266,9 +266,9 @@ function footer(prefix) {
 <footer class="site-footer" id="studio-footer">
     <div class="footer-grid content-section">
         <div class="footer-brand">
-            <a class="brand brand--footer" href="${root}" aria-label="Creative Studio Romania home">
+            <a class="brand brand--footer" href="${root}" aria-label="Zvon Studio home">
                 <span class="brand-mark" aria-hidden="true"><img src="${root}images/brand/home/gabriela-initial.png" alt=""/></span>
-                <span class="brand-name">CREATIVE STUDIO<small>ROMANIA</small></span>
+                <span class="brand-name">ZVON<small>STUDIO</small></span>
             </a>
             <p>Two creative worlds.<br/>One thoughtful point of view.</p>
             <span class="footer-location">ROMANIA · AVAILABLE WORLDWIDE</span>
@@ -296,7 +296,7 @@ function footer(prefix) {
         </div>
     </div>
     <div class="footer-bottom content-section">
-        <span>© ${new Date().getFullYear()} CREATIVE STUDIO ROMANIA</span>
+        <span>© ${new Date().getFullYear()} ZVON STUDIO</span>
         <span>ART. MEMORIES. CREATIONS.</span>
         <a href="${root}contact/">CONTACT THE STUDIO</a>
     </div>
@@ -318,7 +318,7 @@ function page({ title, description, body, depth = 0, isHome = false, includeSear
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <meta name="description" content="${escapeHtml(description)}"/>
     <meta name="theme-color" content="#251913"/>
-    <title>${escapeHtml(title)} | Creative Studio Romania</title>
+    <title>${escapeHtml(title === "Zvon Studio" ? title : `${title} | Zvon Studio`)}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400;1,500${extraFontFamily ? `&amp;family=${encodeURIComponent(extraFontFamily)}` : ""}&amp;family=Jost:wght@300;400;500;600&amp;family=Playfair+Display:ital@1&amp;display=swap"/>
@@ -615,7 +615,7 @@ function bookingPage() {
     return `<main class="landing-page booking-page">
     <section class="booking-section content-section" aria-labelledby="booking-title">
         <div class="booking-intro">
-            <p class="eyebrow eyebrow--dark">PHOTO BY M · CREATIVE STUDIO</p>
+            <p class="eyebrow eyebrow--dark">PHOTO BY M · ZVON STUDIO</p>
             <h1 id="booking-title">Rezervă o <em>ședință.</em></h1>
             <p class="booking-intro__copy">Fiecare poveste merită păstrată. Alege pachetul de Crăciun și momentul potrivit pentru ședința ta foto.</p>
             <a class="booking-intro__link" href="#sedinte">ALEGE UN MOMENT <span class="booking-arrow--down" aria-hidden="true">↓</span><span class="booking-arrow--right" aria-hidden="true">→</span></a>
@@ -650,7 +650,7 @@ await mkdir(outputRoot, { recursive: true });
 await cp(publicRoot, outputRoot, { recursive: true });
 
 await writePage("index.html", page({
-    title: "Creative Studio Romania",
+    title: "Zvon Studio",
     description: "Photo by M and The Creations by G — photography, films and handmade collections from Romania.",
     body: homePage(),
     isHome: true,
@@ -707,7 +707,7 @@ for (const item of filmCategories) {
 
 await writePage("photography/craciun/index.html", page({
     title: "Galerie foto de Crăciun",
-    description: "Descoperă galeria foto de Crăciun Creative Studio Romania.",
+    description: "Descoperă galeria foto de Crăciun Zvon Studio.",
     body: christmasGalleryPage(),
     depth: 2,
     language: "ro",
@@ -733,7 +733,7 @@ await writePage("search/index.html", page({
 
 await writePage("programari/index.html", page({
     title: "Rezervă o ședință foto",
-    description: "Programează o ședință foto la Creative Studio Romania.",
+    description: "Programează o ședință foto la Zvon Studio.",
     body: bookingPage(),
     depth: 1,
     language: "ro",
@@ -743,7 +743,7 @@ await writePage("programari/index.html", page({
 for (const section of ["about", "contact"]) {
     await writePage(`${section}/index.html`, page({
         title: "Coming in the next phase",
-        description: "Creative Studio Romania — photography, films and handmade collections.",
+        description: "Zvon Studio — photography, films and handmade collections.",
         body: `<main><section class="closing foundation-page"><p class="eyebrow">FOUNDATION PHASE</p><h2>Module coming<br/><em>in the next phase.</em></h2><a class="button button--gold" href="../">RETURN HOME</a></section></main>`,
         depth: 1
     }));
@@ -751,7 +751,7 @@ for (const section of ["about", "contact"]) {
 
 await writePage("closet/index.html", `<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"/><meta http-equiv="refresh" content="0;url=../creations/shop-my-closet/"/><link rel="canonical" href="../creations/shop-my-closet/"/><title>Shop My Closet | Creative Studio Romania</title></head>
+<head><meta charset="UTF-8"/><meta http-equiv="refresh" content="0;url=../creations/shop-my-closet/"/><link rel="canonical" href="../creations/shop-my-closet/"/><title>Shop My Closet | Zvon Studio</title></head>
 <body><p>Redirecting to <a href="../creations/shop-my-closet/">Shop My Closet</a>…</p><script>window.location.replace("../creations/shop-my-closet/");</script></body>
 </html>
 `);

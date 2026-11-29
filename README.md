@@ -1,4 +1,4 @@
-# Creative Studio Romania
+# Zvon Studio
 
 A static photography and creative studio website. The published site is plain
 HTML, CSS, images, video and browser-side JavaScript; it does not need Java,
@@ -62,8 +62,10 @@ variables in the Vercel project settings, then redeploy.
   Signature and Grand packages. Availability, duration, booking fields and
   cancellations are managed in Cal.com, with Google Calendar connected; no
   custom booking backend or online payments are included.
-  The displayed shoot durations are 45 minutes, 1 hour 20 minutes and 2 hours;
-  the corresponding Cal.com reservations block 1, 2 and 3 hours respectively.
+  The shoot durations are 45, 80 and 120 minutes. Cal.com uses hourly start
+  intervals and after-event buffers of 15, 20 and 60 minutes respectively.
+  Buffers protect availability in Cal.com and are not separate Google Calendar
+  events.
 
 Homepage and listing imagery includes temporary, low-resolution reference
 crops. Replace them with the studio's original, licensed high-resolution

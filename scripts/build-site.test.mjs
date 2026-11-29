@@ -48,6 +48,10 @@ test("builds a self-contained static site with every current route", async () =>
     }
 
     const home = await readFile(path.join(projectRoot, "dist/index.html"), "utf8");
+    assert.match(home, /<title>Zvon Studio<\/title>/);
+    assert.equal((home.match(/aria-label="Zvon Studio home"/g) ?? []).length, 2);
+    assert.equal((home.match(/class="brand-name">ZVON<small>STUDIO<\/small>/g) ?? []).length, 2);
+    assert.match(home, /© \d{4} ZVON STUDIO/);
     assert.match(home, /aria-label="Homepage sections"/);
     assert.match(home, /<dialog[^>]+id="video-dialog"[^>]+>[\s\S]*?<video[^>]+src="\.\/videos\/christmas-reel-1\.mp4"/);
     assert.match(home, /class="home-veil" aria-hidden="true"/);
@@ -193,6 +197,8 @@ test("builds a self-contained static site with every current route", async () =>
     assert.match(detail, /class="text-link__icon text-link__icon--leading"><svg class="arrow-icon arrow-icon--left"/);
 
     const booking = await readFile(path.join(projectRoot, "dist/programari/index.html"), "utf8");
+    assert.match(booking, /<title>Rezervă o ședință foto \| Zvon Studio<\/title>/);
+    assert.match(booking, /PHOTO BY M · ZVON STUDIO/);
     assert.match(booking, /<html lang="ro">/);
     assert.match(booking, /src="\.\.\/images\/brand\/photography\/christmas\/christmas-pet-portrait\.jpg"[^>]*\/>[\s\S]*?<strong>Little<\/strong>/);
     assert.match(booking, /src="\.\.\/images\/brand\/photography\/christmas\/christmas-baby\.jpg"[^>]*\/>[\s\S]*?<strong>Signature<\/strong>/);
