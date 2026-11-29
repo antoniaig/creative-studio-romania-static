@@ -199,9 +199,9 @@ function header(prefix, isHome) {
     return `
 <header class="site-header${isHome ? " site-header--home" : ""}">
     <nav class="nav-shell" aria-label="Primary navigation">
-        <a class="brand" href="${root}" aria-label="Zvon Studio home"${isHome ? ` aria-describedby="home-brand-tagline"` : ""}>
+        <a class="brand" href="${root}" aria-label="Zvon Studio home">
             <span class="brand-mark" aria-hidden="true"><img src="${root}images/brand/home/gabriela-initial.png" alt=""/></span>
-            <span class="brand-name">ZVON<small>STUDIO</small>${isHome ? `<span id="home-brand-tagline" class="brand-tagline">AN INDEPENDENT CREATIVE HOUSE · ROMANIA</span>` : ""}</span>
+            <span class="brand-name">ZVON<small>STUDIO</small></span>
         </a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open navigation">
             <span></span><span></span>

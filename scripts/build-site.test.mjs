@@ -51,8 +51,7 @@ test("builds a self-contained static site with every current route", async () =>
     assert.match(home, /<title>Zvon Studio<\/title>/);
     assert.equal((home.match(/aria-label="Zvon Studio home"/g) ?? []).length, 2);
     assert.equal((home.match(/class="brand-name">ZVON<small>STUDIO<\/small>/g) ?? []).length, 2);
-    assert.match(home, /aria-describedby="home-brand-tagline"/);
-    assert.match(home, /<span id="home-brand-tagline" class="brand-tagline">AN INDEPENDENT CREATIVE HOUSE · ROMANIA<\/span>/);
+    assert.match(home, /<p class="eyebrow">AN INDEPENDENT CREATIVE HOUSE · ROMANIA<\/p>\s*<h1 id="hero-title">/);
     assert.match(home, /© \d{4} ZVON STUDIO/);
     assert.match(home, /aria-label="Homepage sections"/);
     assert.match(home, /<dialog[^>]+id="video-dialog"[^>]+>[\s\S]*?<video[^>]+src="\.\/videos\/christmas-reel-1\.mp4"/);
