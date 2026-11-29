@@ -288,7 +288,7 @@ img { display: block; max-width: 100%; }
     .christmas-years a { padding: 6px 18px; font-size: 13px; }
     .brand-name { font-size: 13px; }
     .site-header--home .nav-shell { position: relative; }
-    .brand-tagline { display: block; position: absolute; top: calc(50% + 28px); left: 0; font-size: 8px; }
+    .brand-tagline { display: block; position: absolute; top: calc(50% + 32px); left: 0; font-size: 8px; }
     .hero-copy > .eyebrow { display: none; }
     .home-hero, .hero-inner { min-height: max(800px, 100vh); min-height: max(800px, 100svh); }
     .home-page::before { background-position: center, 45% center; }

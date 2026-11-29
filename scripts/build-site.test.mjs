@@ -204,6 +204,7 @@ test("builds a self-contained static site with every current route", async () =>
     assert.match(booking, /<title>Rezervă o ședință foto \| Zvon Studio<\/title>/);
     assert.match(booking, /PHOTO BY M · ZVON STUDIO/);
     assert.match(booking, /<html lang="ro">/);
+    assert.match(booking, /<a class="booking-intro__gallery" href="\.\.\/photography\/craciun\/">DESCOPERĂ GALERIA DE CRĂCIUN/);
     assert.match(booking, /src="\.\.\/images\/brand\/photography\/christmas\/christmas-pet-portrait\.jpg"[^>]*\/>[\s\S]*?<strong>Little<\/strong>/);
     assert.match(booking, /src="\.\.\/images\/brand\/photography\/christmas\/christmas-baby\.jpg"[^>]*\/>[\s\S]*?<strong>Signature<\/strong>/);
     assert.match(booking, /src="\.\.\/images\/brand\/photography\/christmas\/christmas-160\.jpg"[^>]*\/>[\s\S]*?<strong>Grand<\/strong>/);

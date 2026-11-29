@@ -620,6 +620,7 @@ function bookingPage() {
             <h1 id="booking-title">Rezervă o <em>ședință.</em></h1>
             <p class="booking-intro__copy">Fiecare poveste merită păstrată. Alege pachetul de Crăciun și momentul potrivit pentru ședința ta foto.</p>
             <a class="booking-intro__link" href="#sedinte">ALEGE UN MOMENT <span class="booking-arrow--down" aria-hidden="true">↓</span><span class="booking-arrow--right" aria-hidden="true">→</span></a>
+            <a class="booking-intro__gallery" href="../photography/craciun/">DESCOPERĂ GALERIA DE CRĂCIUN <span aria-hidden="true">→</span></a>
         </div>
         <div class="booking-sessions" id="sedinte" aria-label="Tipuri de ședințe foto">
             ${cards}
