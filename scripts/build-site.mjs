@@ -383,6 +383,9 @@ function detailPage(item, group) {
         .filter((related) => related.slug !== item.slug)
         .map((related) => ({ ...related, path: `${group}/${related.slug}/` }));
     const reels = group === "photography" && item.slug === "weddings" ? weddingReels : item.reels;
+    const weddingPhotos = group === "photography" && item.slug === "weddings"
+        ? Array.from({ length: 50 }, (_, index) => `wedding-${String(index + 1).padStart(2, "0")}.jpg`)
+        : [];
     const depth = 2;
     const root = rootPrefix(depth);
     return `<main class="landing-page${reels ? " film-catalog" : ""}">
@@ -398,6 +401,9 @@ function detailPage(item, group) {
             <a class="text-link" href="${root}${parentPath}"><span class="text-link__icon text-link__icon--leading">${arrowIcon("left")}</span> BACK TO ${escapeHtml(parentLabel.toUpperCase())}</a>
         </div>
     </section>
+    ${weddingPhotos.length ? `<section class="film-gallery content-section" aria-label="Wedding photographs">
+        <div class="christmas-gallery__grid">${weddingPhotos.map((photo) => `<figure class="christmas-gallery__item"><img src="${root}images/brand/photography/weddings/${photo}" alt="Wedding photography" loading="lazy" decoding="async"/></figure>`).join("\n            ")}</div>
+    </section>` : ""}
     ${reels ? `<section class="film-gallery content-section" aria-label="Videoclipuri ${escapeHtml(item.title)}">
         <div class="christmas-gallery__grid christmas-gallery__grid--films">${reels.map((id, index) => galleryReel(`reel-${id}`, `photography/reels/${id}.jpg`, `${item.title}, videoclip ${index + 1}`, { caption: item.title })).join("\n            ")}</div>
     </section>` : ""}

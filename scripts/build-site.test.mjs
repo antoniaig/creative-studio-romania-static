@@ -96,6 +96,13 @@ test("builds a self-contained static site with every current route", async () =>
     assert.match(photography, /<a class="listing-tile" href="\.\.\/photography\/craciun\/">[\s\S]*?src="\.\.\/images\/brand\/photography\/christmas\/christmas-160\.jpg"[\s\S]*?class="listing-tile__title">Atelierul lui Moș Crăciun<\/span>/);
     assert.doesNotMatch(photography, /class="coming-soon/);
 
+    const weddings = await readFile(path.join(projectRoot, "dist/photography/weddings/index.html"), "utf8");
+    for (let i = 1; i <= 50; i++) {
+        const name = `wedding-${String(i).padStart(2, "0")}.jpg`;
+        assert.ok(weddings.includes(`src="../../images/brand/photography/weddings/${name}"`), name);
+        await assert.doesNotReject(readFile(path.join(projectRoot, "dist/images/brand/photography/weddings", name)));
+    }
+
     for (const [slug, ids] of [
         ["paste", ["DIRUHvSopHp", "DIbsIftISFG", "DIg2udaMb1y"]],
         ["produse", ["DJZbSnjtHJC", "DQ9iZ8OjN8O"]],
