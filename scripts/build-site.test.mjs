@@ -97,6 +97,10 @@ test("builds a self-contained static site with every current route", async () =>
     assert.doesNotMatch(photography, /class="coming-soon/);
 
     const weddings = await readFile(path.join(projectRoot, "dist/photography/weddings/index.html"), "utf8");
+    const weddingImages = [...weddings.matchAll(/<img src="\.\.\/\.\.\/images\/brand\/photography\/weddings\/wedding-\d{2}\.jpg" alt="Wedding photography" width="\d+" height="\d+" loading="lazy" decoding="async"\/>/g)];
+    assert.equal(weddingImages.length, 50);
+    assert.match(weddings, /wedding-01\.jpg" alt="Wedding photography" width="1066" height="1600"/);
+    assert.match(weddings, /wedding-02\.jpg" alt="Wedding photography" width="1600" height="1066"/);
     for (let i = 1; i <= 50; i++) {
         const name = `wedding-${String(i).padStart(2, "0")}.jpg`;
         assert.ok(weddings.includes(`src="../../images/brand/photography/weddings/${name}"`), name);

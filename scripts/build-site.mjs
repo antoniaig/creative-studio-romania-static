@@ -116,6 +116,7 @@ const filmCategories = [
     { slug: "diverse-tematici", number: "MOMENTE SPECIALE", title: "Diverse tematici", description: "Povești și momente de sărbătoare.", assetFolder: "photography", image: "reels/DeUH1OvoFE8", reels: ["DeUH1OvoFE8"] }
 ];
 const weddingReels = ["DMA9rvKoJFa", "DfKnzpzRYV7", "DYr9MVHs0xo", "DMS2ZhVsopw"];
+const weddingLandscapePhotos = new Set([2, 3, 4, 7, 10, 11, 12, 13, 15, 17, 31, 32, 33, 34, 35, 38, 39, 43, 45, 46, 47, 48, 50]);
 
 const creationCollections = [
     {
@@ -384,7 +385,15 @@ function detailPage(item, group) {
         .map((related) => ({ ...related, path: `${group}/${related.slug}/` }));
     const reels = group === "photography" && item.slug === "weddings" ? weddingReels : item.reels;
     const weddingPhotos = group === "photography" && item.slug === "weddings"
-        ? Array.from({ length: 50 }, (_, index) => `wedding-${String(index + 1).padStart(2, "0")}.jpg`)
+        ? Array.from({ length: 50 }, (_, index) => {
+            const number = index + 1;
+            const landscape = weddingLandscapePhotos.has(number);
+            return {
+                photo: `wedding-${String(number).padStart(2, "0")}.jpg`,
+                width: landscape ? 1600 : 1066,
+                height: landscape ? 1066 : 1600
+            };
+        })
         : [];
     const depth = 2;
     const root = rootPrefix(depth);
@@ -402,7 +411,7 @@ function detailPage(item, group) {
         </div>
     </section>
     ${weddingPhotos.length ? `<section class="film-gallery content-section" aria-label="Wedding photographs">
-        <div class="christmas-gallery__grid">${weddingPhotos.map((photo) => `<figure class="christmas-gallery__item"><img src="${root}images/brand/photography/weddings/${photo}" alt="Wedding photography" loading="lazy" decoding="async"/></figure>`).join("\n            ")}</div>
+        <div class="christmas-gallery__grid">${weddingPhotos.map(({ photo, width, height }) => `<figure class="christmas-gallery__item"><img src="${root}images/brand/photography/weddings/${photo}" alt="Wedding photography" width="${width}" height="${height}" loading="lazy" decoding="async"/></figure>`).join("\n            ")}</div>
     </section>` : ""}
     ${reels ? `<section class="film-gallery content-section" aria-label="Videoclipuri ${escapeHtml(item.title)}">
         <div class="christmas-gallery__grid christmas-gallery__grid--films">${reels.map((id, index) => galleryReel(`reel-${id}`, `photography/reels/${id}.jpg`, `${item.title}, videoclip ${index + 1}`, { caption: item.title })).join("\n            ")}</div>
