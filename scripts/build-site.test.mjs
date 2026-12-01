@@ -106,15 +106,17 @@ test("builds a self-contained static site with every current route", async () =>
         assert.ok(photography.includes(`src="../images/brand/photography/${cover}"`), cover);
     }
 
-    for (const [slug, count] of [["weddings", 50], ["portraits", 50], ["produse", 29]]) {
+    const galleries = JSON.parse(await readFile(path.join(projectRoot, "scripts/photo-galleries.json"), "utf8"));
+    for (const [slug, count] of [["weddings", 128], ["portraits", 35], ["produse", 29], ["diverse-tematici", 23]]) {
         const page = await readFile(path.join(projectRoot, "dist", "photography", slug, "index.html"), "utf8");
-        const photos = [...page.matchAll(new RegExp(`src="../../images/brand/photography/${slug}-gallery/${slug}-2026-\\d{2}\\.jpg"[^>]*width="\\d+" height="\\d+"`, "g"))];
+        const photos = [...page.matchAll(new RegExp(`src="../../images/brand/photography/${slug}-gallery/drive-[\\w-]+\\.jpg"[^>]*width="\\d+" height="\\d+"`, "g"))];
+        assert.equal(galleries[slug].length, count, slug);
         assert.equal(photos.length, count, slug);
-        for (let i = 1; i <= count; i++) {
-            const name = `${slug}-2026-${String(i).padStart(2, "0")}.jpg`;
+        for (const { photo: name } of galleries[slug]) {
             assert.ok(page.includes(`src="../../images/brand/photography/${slug}-gallery/${name}"`), name);
             await assert.doesNotReject(readFile(path.join(projectRoot, "dist/images/brand/photography", `${slug}-gallery`, name)));
         }
+        if (slug !== "weddings") assert.doesNotMatch(page, /<source src="\.\.\/\.\.\/videos\/reel-/);
     }
     const weddings = await readFile(path.join(projectRoot, "dist/photography/weddings/index.html"), "utf8");
     for (const slug of ["weddings", "portraits", "events-films"]) {
@@ -122,8 +124,10 @@ test("builds a self-contained static site with every current route", async () =>
         assert.match(category, /class="landing-detail landing-detail--films"/);
         assert.doesNotMatch(category, /class="landing-detail__image"/);
     }
-    assert.match(weddings, /weddings-2026-02\.jpg[\s\S]*?reel-DMA9rvKoJFa\.mp4[\s\S]*?weddings-2026-03\.jpg/);
-    assert.match(weddings, /weddings-2026-08\.jpg[\s\S]*?reel-DMS2ZhVsopw\.mp4[\s\S]*?weddings-2026-09\.jpg/);
+    for (const [index, id] of [[1, "DMA9rvKoJFa"], [7, "DMS2ZhVsopw"]]) {
+        assert.ok(weddings.indexOf(galleries.weddings[index].photo) < weddings.indexOf(`reel-${id}.mp4`));
+        assert.ok(weddings.indexOf(`reel-${id}.mp4`) < weddings.indexOf(galleries.weddings[index + 1].photo));
+    }
     assert.doesNotMatch(weddings, /photography\/weddings\/wedding-\d{2}\.jpg/);
     const events = await readFile(path.join(projectRoot, "dist/photography/events-films/index.html"), "utf8");
     for (const id of ["DMA9rvKoJFa", "DfKnzpzRYV7", "DYr9MVHs0xo", "DMS2ZhVsopw"]) {
@@ -132,9 +136,7 @@ test("builds a self-contained static site with every current route", async () =>
 
     for (const [slug, ids] of [
         ["paste", ["DIRUHvSopHp", "DIbsIftISFG", "DIg2udaMb1y"]],
-        ["produse", ["DJZbSnjtHJC", "DQ9iZ8OjN8O"]],
         ["couple", ["DNBaNe9t7Bm"]],
-        ["diverse-tematici", ["DeUH1OvoFE8"]],
         ["weddings", ["DMA9rvKoJFa", "DfKnzpzRYV7", "DYr9MVHs0xo", "DMS2ZhVsopw"]]
     ]) {
         const category = await readFile(path.join(projectRoot, "dist", "photography", slug, "index.html"), "utf8");

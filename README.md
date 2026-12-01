@@ -55,9 +55,10 @@ variables in the Vercel project settings, then redeploy.
   are maintained in `scripts/build-site.mjs`. It does not depend on Google Drive.
 - The photography film categories and wedding reels are maintained in
   `scripts/build-site.mjs`; their videos and cover frames are stored in `public/`.
-- The Weddings, Portraits and Produse photo galleries use optimized images in
-  their respective `public/images/brand/photography/*-gallery/` folders, listed
-  with image dimensions in `scripts/photo-galleries.json`.
+- The Weddings, Portraits, Produse and Diverse tematici photo galleries use
+  optimized images in their respective `public/images/brand/photography/*-gallery/`
+  folders, listed with image dimensions in `scripts/photo-galleries.json`.
+  The images are stored locally; changes in Google Drive require a new import.
 - The newsletter link directs visitors to Contact; subscription storage and
   delivery are not implemented.
 - `programari/` embeds the Cal.com booking pages listed in `bookingSessions`

@@ -117,9 +117,9 @@ const christmasChapter = {
 
 const filmCategories = [
     { slug: "paste", number: "POVEȘTI DE PRIMĂVARĂ", title: "Paște 2025", description: "Momente de primăvară surprinse în imagini.", assetFolder: "photography", image: "reels/DIRUHvSopHp", reels: ["DIRUHvSopHp", "DIbsIftISFG", "DIg2udaMb1y"] },
-    { slug: "produse", number: "DETALII CU POVESTE", title: "Produse", description: "Povești vizuale despre produse și detaliile lor.", assetFolder: "photography", image: "produse-gallery/produse-2026-08", reels: ["DJZbSnjtHJC", "DQ9iZ8OjN8O"] },
+    { slug: "produse", number: "DETALII CU POVESTE", title: "Produse", description: "Povești vizuale despre produse și detaliile lor.", assetFolder: "photography", image: "produse-gallery/produse-2026-08" },
     { slug: "couple", number: "POVEȘTI ÎN DOI", title: "Couple", description: "Momente și povești în doi.", assetFolder: "photography", image: "reels/DNBaNe9t7Bm", reels: ["DNBaNe9t7Bm"] },
-    { slug: "diverse-tematici", number: "MOMENTE SPECIALE", title: "Diverse tematici", description: "Povești și momente de sărbătoare.", assetFolder: "photography", image: "reels/DeUH1OvoFE8", reels: ["DeUH1OvoFE8"] }
+    { slug: "diverse-tematici", number: "MOMENTE SPECIALE", title: "Diverse tematici", description: "Povești și momente de sărbătoare.", assetFolder: "photography", image: "reels/DeUH1OvoFE8" }
 ];
 const weddingReels = ["DMA9rvKoJFa", "DfKnzpzRYV7", "DYr9MVHs0xo", "DMS2ZhVsopw"];
 
@@ -393,7 +393,7 @@ function detailPage(item, group) {
     const isWedding = group === "photography" && item.slug === "weddings";
     const depth = 2;
     const root = rootPrefix(depth);
-    return `<main class="landing-page${reels ? " film-catalog" : ""}">
+    return `<main class="landing-page${reels || galleryPhotos ? " film-catalog" : ""}">
     <section class="landing-detail${group === "photography" ? " landing-detail--films" : ""}">
         ${group === "photography" ? "" : `<div class="landing-detail__image">
             <img src="${root}images/brand/${item.assetFolder}/${item.image || item.slug}.jpg" alt="${escapeHtml(item.title + " editorial cover")}" fetchpriority="high"/>
