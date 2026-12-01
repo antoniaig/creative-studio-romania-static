@@ -61,6 +61,11 @@ const christmasEditions = [
         year: 2023,
         filmsOnly: true,
         items: [{ reel: "DBjWPZkopSE" }, { reel: "C0APmDhMmsC" }]
+    },
+    {
+        year: 2022,
+        filmsOnly: true,
+        items: [{ reel: "ClZpElZjWQA" }]
     }
 ];
 
@@ -84,7 +89,8 @@ const allPhotographyChapters = [
         title: "Portraits",
         description: "Personal portraits shaped by natural light and feeling.",
         assetFolder: "photography",
-        image: "portraits-gallery/portraits-2026-29"
+        image: "portraits-gallery/portraits-2026-29",
+        reels: ["DHwBgouoHze", "DHq6mdRMQCV", "DHoLepVIFck"]
     },
     {
         slug: "family",
@@ -119,7 +125,7 @@ const filmCategories = [
     { slug: "paste", number: "POVEȘTI DE PRIMĂVARĂ", title: "Paște 2025", description: "Momente de primăvară surprinse în imagini.", assetFolder: "photography", image: "reels/DIRUHvSopHp", reels: ["DIRUHvSopHp", "DIbsIftISFG", "DIg2udaMb1y"] },
     { slug: "produse", number: "DETALII CU POVESTE", title: "Produse", description: "Povești vizuale despre produse și detaliile lor.", assetFolder: "photography", image: "produse-gallery/produse-2026-08", reels: ["DJZbSnjtHJC", "DQ9iZ8OjN8O"] },
     { slug: "couple", number: "POVEȘTI ÎN DOI", title: "Couple", description: "Momente și povești în doi.", assetFolder: "photography", image: "reels/DNBaNe9t7Bm", reels: ["DNBaNe9t7Bm"] },
-    { slug: "diverse-tematici", number: "MOMENTE SPECIALE", title: "Diverse tematici", description: "Povești și momente de sărbătoare.", assetFolder: "photography", image: "reels/DeUH1OvoFE8", reels: ["DeUH1OvoFE8"] }
+    { slug: "diverse-tematici", number: "MOMENTE SPECIALE", title: "Diverse tematici", description: "Povești și momente de sărbătoare.", assetFolder: "photography", image: "reels/DeUH1OvoFE8", reels: ["DeUH1OvoFE8", "DHtYsVMI2TZ", "DGaVgoBo1pF", "DB4BJXaIfMH", "DB9M0Uuolkx", "DBgmqO-IJvI", "DBbua_uos7O"] }
 ];
 const weddingReels = ["DMA9rvKoJFa", "DfKnzpzRYV7", "DYr9MVHs0xo", "DMS2ZhVsopw"];
 

@@ -116,7 +116,6 @@ test("builds a self-contained static site with every current route", async () =>
             assert.ok(page.includes(`src="../../images/brand/photography/${slug}-gallery/${name}"`), name);
             await assert.doesNotReject(readFile(path.join(projectRoot, "dist/images/brand/photography", `${slug}-gallery`, name)));
         }
-        if (slug === "portraits") assert.doesNotMatch(page, /<source src="\.\.\/\.\.\/videos\/reel-/);
     }
     const weddings = await readFile(path.join(projectRoot, "dist/photography/weddings/index.html"), "utf8");
     for (const slug of ["weddings", "portraits", "events-films"]) {
@@ -128,7 +127,7 @@ test("builds a self-contained static site with every current route", async () =>
         assert.ok(weddings.indexOf(galleries.weddings[index].photo) < weddings.indexOf(`reel-${id}.mp4`));
         assert.ok(weddings.indexOf(`reel-${id}.mp4`) < weddings.indexOf(galleries.weddings[index + 1].photo));
     }
-    for (const [slug, ids] of [["produse", ["DJZbSnjtHJC", "DQ9iZ8OjN8O"]], ["diverse-tematici", ["DeUH1OvoFE8"]]]) {
+    for (const [slug, ids] of [["portraits", ["DHwBgouoHze", "DHq6mdRMQCV", "DHoLepVIFck"]], ["produse", ["DJZbSnjtHJC", "DQ9iZ8OjN8O"]], ["diverse-tematici", ["DeUH1OvoFE8", "DHtYsVMI2TZ", "DGaVgoBo1pF", "DB4BJXaIfMH", "DB9M0Uuolkx", "DBgmqO-IJvI", "DBbua_uos7O"]]]) {
         const page = await readFile(path.join(projectRoot, "dist", "photography", slug, "index.html"), "utf8");
         const gallery = page.match(/<section class="film-gallery content-section"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? "";
         for (const [index, id] of ids.entries()) {
@@ -146,9 +145,10 @@ test("builds a self-contained static site with every current route", async () =>
 
     for (const [slug, ids] of [
         ["paste", ["DIRUHvSopHp", "DIbsIftISFG", "DIg2udaMb1y"]],
+        ["portraits", ["DHwBgouoHze", "DHq6mdRMQCV", "DHoLepVIFck"]],
         ["produse", ["DJZbSnjtHJC", "DQ9iZ8OjN8O"]],
         ["couple", ["DNBaNe9t7Bm"]],
-        ["diverse-tematici", ["DeUH1OvoFE8"]],
+        ["diverse-tematici", ["DeUH1OvoFE8", "DHtYsVMI2TZ", "DGaVgoBo1pF", "DB4BJXaIfMH", "DB9M0Uuolkx", "DBgmqO-IJvI", "DBbua_uos7O"]],
         ["weddings", ["DMA9rvKoJFa", "DfKnzpzRYV7", "DYr9MVHs0xo", "DMS2ZhVsopw"]]
     ]) {
         const category = await readFile(path.join(projectRoot, "dist", "photography", slug, "index.html"), "utf8");
@@ -165,7 +165,7 @@ test("builds a self-contained static site with every current route", async () =>
             assert.doesNotMatch(category, /class="landing-detail__image"/);
             assert.match(category, /<h1>[^<]+<\/h1>/);
             assert.ok(photography.includes(`href="../photography/${slug}/"`));
-            assert.ok(photography.includes(`href="../photography/${slug}/">${slug === "paste" ? "Paște 2025" : slug === "produse" ? "Produse" : slug === "couple" ? "Couple" : "Diverse tematici"}</a>`));
+            assert.ok(photography.includes(`href="../photography/${slug}/">${slug === "paste" ? "Paște 2025" : slug === "produse" ? "Produse" : slug === "couple" ? "Couple" : slug === "portraits" ? "Portraits" : "Diverse tematici"}</a>`));
         }
     }
 
@@ -195,26 +195,28 @@ test("builds a self-contained static site with every current route", async () =>
     assert.doesNotMatch(christmas, /instagram\.com\/embed\.js|instagram-media|data-instgrm-permalink/);
     const reelIds = [
         "1", "DfZ71qNoxxL", "3", "DC1w8u8MWu3", "DDIDCByK6p7", "DDKXqF4qkxH", "DDPv2_7o1yr", "DDR-UDsIRL_",
-        "DDaBSjmoqjv", "DDcgBsHom6s", "DDhfAj1IJ24", "DD7LTAAo3Jt", "DD9p5HRIA4B", "2", "DBjWPZkopSE", "C0APmDhMmsC"
+        "DDaBSjmoqjv", "DDcgBsHom6s", "DDhfAj1IJ24", "DD7LTAAo3Jt", "DD9p5HRIA4B", "2", "DBjWPZkopSE", "C0APmDhMmsC", "ClZpElZjWQA"
     ];
     assert.match(christmas, /Christmas 2026 · Coming soon[\s\S]*?Get ready for <em>a little magic\.<\/em>/);
     assert.match(christmas, /&amp;family=Great%20Vibes&amp;family=Jost/);
-    assert.match(christmas, /<\/section>\s*<nav class="christmas-years content-section"[^>]*>\s*<a href="#craciun-2025">2025<\/a>\s*<a href="#craciun-2024">2024<\/a>\s*<a href="#craciun-2023">2023<\/a>\s*<\/nav>\s*<div class="christmas-gallery content-section">\s*<section class="christmas-edition" id="craciun-2025"/);
-    for (const year of [2025, 2024, 2023]) {
+    assert.match(christmas, /<\/section>\s*<nav class="christmas-years content-section"[^>]*>\s*<a href="#craciun-2025">2025<\/a>\s*<a href="#craciun-2024">2024<\/a>\s*<a href="#craciun-2023">2023<\/a>\s*<a href="#craciun-2022">2022<\/a>\s*<\/nav>\s*<div class="christmas-gallery content-section">\s*<section class="christmas-edition" id="craciun-2025"/);
+    for (const year of [2025, 2024, 2023, 2022]) {
         assert.ok(christmas.includes(`<h2 id="craciun-${year}-title"><span><span class="christmas-edition__name">Crăciun</span> <em>${year}</em></span></h2>`));
     }
     const edition2025 = christmas.match(/<section class="christmas-edition" id="craciun-2025"[\s\S]*?<\/section>/)?.[0] ?? "";
     const edition2024 = christmas.match(/<section class="christmas-edition" id="craciun-2024"[\s\S]*?<\/section>/)?.[0] ?? "";
     const edition2023 = christmas.match(/<section class="christmas-edition" id="craciun-2023"[\s\S]*?<\/section>/)?.[0] ?? "";
+    const edition2022 = christmas.match(/<section class="christmas-edition" id="craciun-2022"[\s\S]*?<\/section>/)?.[0] ?? "";
     assert.equal((edition2025.match(/<img\b/g) ?? []).length, 28);
     assert.doesNotMatch(edition2024, /<img\b/);
     const editionReels = (edition) => Array.from(edition.matchAll(/<source src="\.\.\/\.\.\/videos\/christmas-reel-([^"]+)\.mp4"/g), ([, id]) => id);
     assert.deepEqual(editionReels(edition2025), ["DfZ71qNoxxL"]);
-    assert.deepEqual(editionReels(edition2024), reelIds.slice(2, -2));
+    assert.deepEqual(editionReels(edition2024), reelIds.slice(2, -3));
     assert.deepEqual(editionReels(edition2023), ["DBjWPZkopSE", "C0APmDhMmsC"]);
+    assert.deepEqual(editionReels(edition2022), ["ClZpElZjWQA"]);
     const announcement = christmas.match(/<section class="christmas-announcement content-section"[\s\S]*?<\/section>/)?.[0] ?? "";
     const bookingLink = /class="text-link christmas-booking-link" href="\.\.\/\.\.\/programari\/">REZERVĂ ȘEDINȚA FOTO/;
-    for (const section of [announcement, edition2025, edition2024, edition2023]) {
+    for (const section of [announcement, edition2025, edition2024, edition2023, edition2022]) {
         assert.match(section, bookingLink);
     }
     assert.deepEqual(editionReels(announcement), ["1"]);
