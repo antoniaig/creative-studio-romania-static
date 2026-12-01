@@ -37,16 +37,16 @@ if (searchResults) {
     const summary = document.querySelector("[data-search-summary]");
     const emptyMessage = document.querySelector("[data-search-empty]");
 
-    if (title) title.textContent = query ? "Search results" : "Explore the studio";
-    if (eyebrow) eyebrow.textContent = query ? "SEARCH RESULTS" : "SEARCH THE STUDIO";
+    if (title) title.textContent = query ? "Rezultatele căutării" : "Descoperă studioul";
+    if (eyebrow) eyebrow.textContent = query ? "REZULTATELE CĂUTĂRII" : "CAUTĂ ÎN STUDIO";
     if (queryLabel) {
-        queryLabel.textContent = query ? `For “${query}”` : "";
+        queryLabel.textContent = query ? `Pentru „${query}”` : "";
         queryLabel.hidden = !query;
     }
     if (summary) {
         summary.textContent = query
-            ? `${matches.length} ${matches.length === 1 ? "result" : "results"} found.`
-            : "Explore photography chapters and creative collections.";
+            ? `${matches.length} ${matches.length === 1 ? "rezultat găsit" : "rezultate găsite"}.`
+            : "Descoperă galeriile foto și colecțiile creative.";
     }
     if (emptyMessage) emptyMessage.hidden = matches.length > 0;
 
@@ -59,7 +59,7 @@ if (searchResults) {
         imageFrame.className = "listing-tile__image";
         const image = document.createElement("img");
         image.src = `${rootPrefix}images/brand/${item.assetFolder}/${item.image || item.slug}.jpg`;
-        image.alt = `${item.title} editorial cover`;
+        image.alt = `Copertă ${item.title}`;
         image.loading = "lazy";
         imageFrame.append(image);
 
@@ -140,21 +140,21 @@ window.addEventListener("scroll", updateHeader, { passive: true });
 function closeNavigation() {
     navMenu?.classList.remove("is-open");
     navToggle?.setAttribute("aria-expanded", "false");
-    navToggle?.setAttribute("aria-label", "Open navigation");
+    navToggle?.setAttribute("aria-label", "Deschide meniul");
 }
 
 function closeSearch(restoreFocus = false) {
     if (!searchPanel || !searchToggle) return;
     searchPanel.hidden = true;
     searchToggle.setAttribute("aria-expanded", "false");
-    searchToggle.setAttribute("aria-label", "Open search");
+    searchToggle.setAttribute("aria-label", "Deschide căutarea");
     if (restoreFocus) searchToggle.focus();
 }
 
 navToggle?.addEventListener("click", () => {
     const isOpen = navMenu?.classList.toggle("is-open") ?? false;
     navToggle.setAttribute("aria-expanded", String(isOpen));
-    navToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+    navToggle.setAttribute("aria-label", isOpen ? "Închide meniul" : "Deschide meniul");
 });
 
 navMenu?.querySelectorAll("a").forEach((link) => {
@@ -166,7 +166,7 @@ searchToggle?.addEventListener("click", () => {
     const isOpening = searchPanel.hidden;
     searchPanel.hidden = !isOpening;
     searchToggle.setAttribute("aria-expanded", String(isOpening));
-    searchToggle.setAttribute("aria-label", isOpening ? "Close search" : "Open search");
+    searchToggle.setAttribute("aria-label", isOpening ? "Închide căutarea" : "Deschide căutarea");
     if (isOpening) searchInput?.focus();
 });
 

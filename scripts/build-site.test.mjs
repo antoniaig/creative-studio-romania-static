@@ -45,18 +45,22 @@ test("builds a self-contained static site with every current route", async () =>
 
     for (const relativePath of expectedPages) {
         await assert.doesNotReject(readFile(path.join(projectRoot, "dist", relativePath)));
+        if (relativePath.endsWith(".html")) {
+            const html = await readFile(path.join(projectRoot, "dist", relativePath), "utf8");
+            assert.match(html, /<html lang="ro">/, relativePath);
+        }
     }
 
     const home = await readFile(path.join(projectRoot, "dist/index.html"), "utf8");
     assert.match(home, /<title>Zvon Studio<\/title>/);
-    assert.equal((home.match(/aria-label="Zvon Studio home"/g) ?? []).length, 2);
+    assert.equal((home.match(/aria-label="Zvon Studio - pagina principală"/g) ?? []).length, 2);
     assert.equal((home.match(/class="brand-name">ZVON<small>STUDIO<\/small>/g) ?? []).length, 2);
-    assert.match(home, /<\/a>\s*<p class="brand-tagline eyebrow">AN INDEPENDENT CREATIVE HOUSE · ROMANIA<\/p>/);
-    assert.match(home, /<p class="eyebrow">AN INDEPENDENT CREATIVE HOUSE · ROMANIA<\/p>\s*<h1 id="hero-title">/);
+    assert.match(home, /<\/a>\s*<p class="brand-tagline eyebrow">UN STUDIO CREATIV INDEPENDENT · ROMÂNIA<\/p>/);
+    assert.match(home, /<p class="eyebrow">UN STUDIO CREATIV INDEPENDENT · ROMÂNIA<\/p>\s*<h1 id="hero-title"><em>ARTĂ\.<\/em><br\/>EMOȚIE\.<br\/><em>AMINTIRI\.<\/em><\/h1>/);
     assert.match(home, /© \d{4} ZVON STUDIO/);
-    assert.match(home, /class="footer-location">ROMANIA<\/span>/);
+    assert.match(home, /class="footer-location">ROMÂNIA<\/span>/);
     assert.doesNotMatch(home, /AVAILABLE WORLDWIDE/);
-    assert.match(home, /aria-label="Homepage sections"/);
+    assert.match(home, /aria-label="Secțiunile paginii principale"/);
     assert.match(home, /<dialog[^>]+id="video-dialog"[^>]+>[\s\S]*?<video[^>]+src="\.\/videos\/christmas-reel-1\.mp4"/);
     assert.match(home, /class="home-veil" aria-hidden="true"/);
     assert.match(home, /class="hero-watch__play" aria-hidden="true"><svg class="play-icon"/);
@@ -65,29 +69,29 @@ test("builds a self-contained static site with every current route", async () =>
     assert.match(heroPreview, /<video class="hero-preview__film" muted loop playsinline preload="auto" poster="\.\/images\/brand\/photography\/christmas\/reels\/christmas-reel-1\.jpg" src="\.\/videos\/christmas-reel-1\.mp4"[^>]*>/);
     assert.match(heroPreview, /2025[\s\S]*?Crăciun 2026/);
     assert.match(heroPreview, /href="\.\/photography\/craciun\/">VEZI CATALOGUL/);
-    assert.match(home, /<a class="hero-seasonal" href="\.\/programari\/">[\s\S]*?Christmas Photo Shoot[\s\S]*?REZERVĂ ACUM/);
+    assert.match(home, /<a class="hero-seasonal" href="\.\/programari\/">[\s\S]*?Ședință foto de Crăciun[\s\S]*?REZERVĂ ACUM/);
     assert.match(home, /href="\.\/photography\/craciun\/"/);
     assert.match(home, /src="\.\/images\/brand\/photography\/christmas\/christmas-160\.jpg"/);
     assert.match(home, /class="circle-arrow" aria-hidden="true"><svg class="arrow-icon"/);
-    assert.match(home, /class="world-panel world-panel--creations"[\s\S]*?class="coming-soon coming-soon--panel">Coming soon<\/span>/);
+    assert.match(home, /class="world-panel world-panel--creations"[\s\S]*?class="coming-soon coming-soon--panel">În curând<\/span>/);
     assert.doesNotMatch(home, /gabriela-watermark\.png/);
     assert.match(home, /href="\.\/css\/studio\.css\?v=[a-f0-9]{12}"/);
     assert.match(home, /rel="preload" as="image" href="\.\/images\/brand\/home\/lion\.jpg" fetchpriority="high"/);
-    assert.match(home, /VIEW ALL STORIES <span class="text-link__icon"><svg class="arrow-icon"/);
+    assert.match(home, /VEZI TOATE POVEȘTILE <span class="text-link__icon"><svg class="arrow-icon"/);
     const carousel = home.match(/<div class="chapter-carousel__track"[\s\S]*?<\/div>\s*<div class="chapter-carousel__controls">/)?.[0] ?? "";
     for (const slug of ["weddings", "portraits", "events-films", "craciun", "paste", "produse", "couple", "diverse-tematici"]) {
         assert.ok(carousel.includes(`href="./photography/${slug}/"`), slug);
     }
     assert.doesNotMatch(home, /photography\/family\/|WEDDINGS · PORTRAITS · FAMILY/);
     assert.match(home, /data-chapter-scroll="-1"[\s\S]*?data-chapter-scroll="1"/);
-    assert.match(home, /VIEW ALL COLLECTIONS <span class="text-link__icon"><svg class="arrow-icon"/);
-    assert.match(home, /class="coming-soon-heading"><span class="coming-soon">Coming soon<\/span><\/div>\s*<div class="chapter-grid">/);
+    assert.match(home, /VEZI TOATE COLECȚIILE <span class="text-link__icon"><svg class="arrow-icon"/);
+    assert.match(home, /class="coming-soon-heading"><span class="coming-soon">În curând<\/span><\/div>\s*<div class="chapter-grid">/);
 
     const collections = await readFile(path.join(projectRoot, "dist/creations/index.html"), "utf8");
-    assert.match(collections, /class="coming-soon-heading"><span class="coming-soon">Coming soon<\/span><\/div>\s*<div class="listing-grid">/);
+    assert.match(collections, /class="coming-soon-heading"><span class="coming-soon">În curând<\/span><\/div>\s*<div class="listing-grid">/);
     for (const slug of ["shop-my-closet", "home-living", "seasonal-atelier", "handmade-accessories"]) {
         const collection = await readFile(path.join(projectRoot, "dist", "creations", slug, "index.html"), "utf8");
-        assert.match(collection, /class="coming-soon coming-soon--detail">Coming soon<\/p>\s*<h1>/);
+        assert.match(collection, /class="coming-soon coming-soon--detail">În curând<\/p>\s*<h1>/);
     }
 
     const search = await readFile(path.join(projectRoot, "dist/search/index.html"), "utf8");
@@ -98,6 +102,9 @@ test("builds a self-contained static site with every current route", async () =>
     assert.match(app, /class="arrow-icon" viewBox="0 0 24 24"/);
 
     const photography = await readFile(path.join(projectRoot, "dist/photography/index.html"), "utf8");
+    for (const [slug, title] of [["weddings", "Nuntă"], ["portraits", "Portret"], ["events-films", "Scurtmetraje"], ["craciun", "Atelierul lui Moș Crăciun"], ["paste", "Paști 2025"], ["produse", "Produs"], ["couple", "Cuplu"], ["diverse-tematici", "Diverse tematici"]]) {
+        assert.match(photography, new RegExp(`href="\\.\\./photography/${slug}/"[\\s\\S]*?class="listing-tile__title">${title}</span>`));
+    }
     assert.match(photography, /class="listing-tile__arrow" aria-hidden="true"><svg class="arrow-icon"/);
     assert.match(photography, /<a class="listing-tile" href="\.\.\/photography\/craciun\/">[\s\S]*?src="\.\.\/images\/brand\/photography\/christmas\/christmas-160\.jpg"[\s\S]*?class="listing-tile__title">Atelierul lui Moș Crăciun<\/span>/);
     assert.doesNotMatch(photography, /class="coming-soon/);
@@ -165,7 +172,7 @@ test("builds a self-contained static site with every current route", async () =>
             assert.doesNotMatch(category, /class="landing-detail__image"/);
             assert.match(category, /<h1>[^<]+<\/h1>/);
             assert.ok(photography.includes(`href="../photography/${slug}/"`));
-            assert.ok(photography.includes(`href="../photography/${slug}/">${slug === "paste" ? "Paște 2025" : slug === "produse" ? "Produse" : slug === "couple" ? "Couple" : slug === "portraits" ? "Portraits" : "Diverse tematici"}</a>`));
+            assert.ok(photography.includes(`href="../photography/${slug}/">${slug === "paste" ? "Paști 2025" : slug === "produse" ? "Produs" : slug === "couple" ? "Cuplu" : slug === "portraits" ? "Portret" : "Diverse tematici"}</a>`));
         }
     }
 
@@ -197,7 +204,7 @@ test("builds a self-contained static site with every current route", async () =>
         "1", "DfZ71qNoxxL", "3", "DC1w8u8MWu3", "DDIDCByK6p7", "DDKXqF4qkxH", "DDPv2_7o1yr", "DDR-UDsIRL_",
         "DDaBSjmoqjv", "DDcgBsHom6s", "DDhfAj1IJ24", "DD7LTAAo3Jt", "DD9p5HRIA4B", "2", "DBjWPZkopSE", "C0APmDhMmsC", "ClZpElZjWQA"
     ];
-    assert.match(christmas, /Christmas 2026 · Coming soon[\s\S]*?Get ready for <em>a little magic\.<\/em>/);
+    assert.match(christmas, /O POVESTE DE IARNĂ[\s\S]*?Atelierul lui <em>Moș Crăciun<\/em>[\s\S]*?Artă\. Emoție\. Amintiri\.[\s\S]*?Crăciun 2026 · În curând/);
     assert.match(christmas, /&amp;family=Great%20Vibes&amp;family=Jost/);
     assert.match(christmas, /<\/section>\s*<nav class="christmas-years content-section"[^>]*>\s*<a href="#craciun-2025">2025<\/a>\s*<a href="#craciun-2024">2024<\/a>\s*<a href="#craciun-2023">2023<\/a>\s*<a href="#craciun-2022">2022<\/a>\s*<\/nav>\s*<div class="christmas-gallery content-section">\s*<section class="christmas-edition" id="craciun-2025"/);
     for (const year of [2025, 2024, 2023, 2022]) {
@@ -221,11 +228,11 @@ test("builds a self-contained static site with every current route", async () =>
     }
     assert.deepEqual(editionReels(announcement), ["1"]);
     assert.match(announcement, /class="christmas-gallery__item christmas-gallery__item--video"[\s\S]*?<\/figure>\s*<a class="text-link christmas-booking-link"/);
-    assert.match(announcement, /Christmas 2025 · Behind the scenes/);
+    assert.match(announcement, /Crăciun 2025 · Din culise/);
     assert.match(announcement, /class="christmas-gallery__player" data-gallery-autoplay>/);
     assert.equal((christmas.match(/\bdata-gallery-autoplay\b/g) ?? []).length, 1);
-    assert.equal((christmas.match(/Behind the scenes<\/figcaption>/g) ?? []).length, 1);
-    assert.equal((christmas.match(/>Christmas memories<\/figcaption>/g) ?? []).length, reelIds.length - 1);
+    assert.equal((christmas.match(/Din culise<\/figcaption>/g) ?? []).length, 1);
+    assert.equal((christmas.match(/>Amintiri de Crăciun<\/figcaption>/g) ?? []).length, reelIds.length - 1);
     assert.doesNotMatch(christmas, /christmas-01\.jpg/);
     const videos = christmas.match(/<video class="christmas-gallery__video"[^>]*>/g) ?? [];
     assert.equal(videos.length, reelIds.length);
@@ -248,8 +255,8 @@ test("builds a self-contained static site with every current route", async () =>
 
     const detail = await readFile(path.join(projectRoot, "dist/photography/weddings/index.html"), "utf8");
     assert.match(detail, /href="\.\.\/\.\.\/photography\/"/);
-    assert.match(detail, /<a href="\.\.\/\.\.\/photography\/craciun\/">Crăciun<\/a>/);
-    assert.match(detail, /<a class="chapter-tile" href="\.\.\/\.\.\/photography\/craciun\/">\s*<img src="\.\.\/\.\.\/images\/brand\/photography\/christmas\/christmas-160\.jpg" alt="Crăciun"/);
+    assert.match(detail, /<a href="\.\.\/\.\.\/photography\/craciun\/">Atelierul lui Moș Crăciun<\/a>/);
+    assert.match(detail, /<a class="chapter-tile" href="\.\.\/\.\.\/photography\/craciun\/">\s*<img src="\.\.\/\.\.\/images\/brand\/photography\/christmas\/christmas-160\.jpg" alt="Atelierul lui Moș Crăciun"/);
     assert.match(detail, /class="chapter-tile__title">Atelierul lui Moș Crăciun<\/span>/);
     assert.match(detail, /href="\.\.\/\.\.\/css\/studio\.css\?v=[a-f0-9]{12}"/);
     assert.match(detail, /class="text-link__icon text-link__icon--leading"><svg class="arrow-icon arrow-icon--left"/);

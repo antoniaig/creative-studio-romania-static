@@ -77,34 +77,34 @@ const bookingStylesheetVersion = createHash("sha256")
 const allPhotographyChapters = [
     {
         slug: "weddings",
-        number: "CHAPTER I",
-        title: "Weddings",
-        description: "Intimate celebrations and the moments in between.",
+        number: "CAPITOLUL I",
+        title: "Nuntă",
+        description: "Povești de iubire și momente de neuitat.",
         assetFolder: "photography",
         image: "weddings-gallery/weddings-2026-48"
     },
     {
         slug: "portraits",
-        number: "CHAPTER II",
-        title: "Portraits",
-        description: "Personal portraits shaped by natural light and feeling.",
+        number: "CAPITOLUL II",
+        title: "Portret",
+        description: "Portrete pline de emoție, în lumină naturală.",
         assetFolder: "photography",
         image: "portraits-gallery/portraits-2026-29",
         reels: ["DHwBgouoHze", "DHq6mdRMQCV", "DHoLepVIFck"]
     },
     {
         slug: "family",
-        number: "CHAPTER III",
-        title: "Family",
-        description: "The people, seasons and small rituals that make a life.",
+        number: "CAPITOLUL III",
+        title: "Familie",
+        description: "Oamenii și micile momente care ne aduc împreună.",
         assetFolder: "photography",
         hidden: true
     },
     {
         slug: "events-films",
-        number: "CHAPTER III",
-        title: "Events & Films",
-        description: "Gatherings, movement and stories seen in motion.",
+        number: "CAPITOLUL III",
+        title: "Scurtmetraje",
+        description: "Povești și emoții surprinse în mișcare.",
         assetFolder: "photography",
         image: "events-films-cover"
     }
@@ -114,7 +114,7 @@ const photographyChapters = allPhotographyChapters.filter((item) => !item.hidden
 const christmasChapter = {
     slug: "craciun",
     number: "O POVESTE DE IARNĂ",
-    title: "Crăciun",
+    title: "Atelierul lui Moș Crăciun",
     cardTitle: "Atelierul lui Moș Crăciun",
     description: "Momente calde și amintiri de Crăciun.",
     assetFolder: "photography",
@@ -122,9 +122,9 @@ const christmasChapter = {
 };
 
 const filmCategories = [
-    { slug: "paste", number: "POVEȘTI DE PRIMĂVARĂ", title: "Paște 2025", description: "Momente de primăvară surprinse în imagini.", assetFolder: "photography", image: "reels/DIRUHvSopHp", reels: ["DIRUHvSopHp", "DIbsIftISFG", "DIg2udaMb1y"] },
-    { slug: "produse", number: "DETALII CU POVESTE", title: "Produse", description: "Povești vizuale despre produse și detaliile lor.", assetFolder: "photography", image: "produse-gallery/produse-2026-08", reels: ["DJZbSnjtHJC", "DQ9iZ8OjN8O"] },
-    { slug: "couple", number: "POVEȘTI ÎN DOI", title: "Couple", description: "Momente și povești în doi.", assetFolder: "photography", image: "reels/DNBaNe9t7Bm", reels: ["DNBaNe9t7Bm"] },
+    { slug: "paste", number: "POVEȘTI DE PRIMĂVARĂ", title: "Paști 2025", description: "Momente de primăvară surprinse în imagini.", assetFolder: "photography", image: "reels/DIRUHvSopHp", reels: ["DIRUHvSopHp", "DIbsIftISFG", "DIg2udaMb1y"] },
+    { slug: "produse", number: "DETALII CU POVESTE", title: "Produs", description: "Povești vizuale despre produse și detaliile lor.", assetFolder: "photography", image: "produse-gallery/produse-2026-08", reels: ["DJZbSnjtHJC", "DQ9iZ8OjN8O"] },
+    { slug: "couple", number: "POVEȘTI ÎN DOI", title: "Cuplu", description: "Momente și povești în doi.", assetFolder: "photography", image: "reels/DNBaNe9t7Bm", reels: ["DNBaNe9t7Bm"] },
     { slug: "diverse-tematici", number: "MOMENTE SPECIALE", title: "Diverse tematici", description: "Povești și momente de sărbătoare.", assetFolder: "photography", image: "reels/DeUH1OvoFE8", reels: ["DeUH1OvoFE8", "DHtYsVMI2TZ", "DGaVgoBo1pF", "DB4BJXaIfMH", "DB9M0Uuolkx", "DBgmqO-IJvI", "DBbua_uos7O"] }
 ];
 const weddingReels = ["DMA9rvKoJFa", "DfKnzpzRYV7", "DYr9MVHs0xo", "DMS2ZhVsopw"];
@@ -132,30 +132,30 @@ const weddingReels = ["DMA9rvKoJFa", "DfKnzpzRYV7", "DYr9MVHs0xo", "DMS2ZhVsopw"
 const creationCollections = [
     {
         slug: "shop-my-closet",
-        number: "THE EDIT",
-        title: "Shop My Closet",
-        description: "Curated clothing and accessories.",
+        number: "SELECȚIA NOASTRĂ",
+        title: "Din garderobă",
+        description: "Haine și accesorii alese cu grijă.",
         assetFolder: "collections"
     },
     {
         slug: "home-living",
-        number: "AT HOME",
-        title: "Home & Living",
-        description: "Thoughtful decor and home textile essentials.",
+        number: "ACASĂ",
+        title: "Casă și decor",
+        description: "Decorațiuni și textile alese pentru casa ta.",
         assetFolder: "collections"
     },
     {
         slug: "seasonal-atelier",
-        number: "IN SEASON",
-        title: "Seasonal Atelier",
-        description: "Christmas and seasonal collections.",
+        number: "ÎN FIECARE ANOTIMP",
+        title: "Atelier de sezon",
+        description: "Colecții de Crăciun și pentru fiecare anotimp.",
         assetFolder: "collections"
     },
     {
         slug: "handmade-accessories",
-        number: "MADE BY HAND",
-        title: "Handmade Accessories",
-        description: "Unique, delicate pieces made with care.",
+        number: "LUCRATE MANUAL",
+        title: "Accesorii lucrate manual",
+        description: "Piese unice și delicate, create cu grijă.",
         assetFolder: "collections"
     }
 ].map((item) => ({ ...item, comingSoon: true }));
@@ -210,21 +210,21 @@ function header(prefix, isHome) {
     const root = escapeHtml(prefix);
     return `
 <header class="site-header${isHome ? " site-header--home" : ""}">
-    <nav class="nav-shell" aria-label="Primary navigation">
-        <a class="brand" href="${root}" aria-label="Zvon Studio home">
+    <nav class="nav-shell" aria-label="Navigare principală">
+        <a class="brand" href="${root}" aria-label="Zvon Studio - pagina principală">
             <span class="brand-mark" aria-hidden="true"><img src="${root}images/brand/home/gabriela-initial.png" alt=""/></span>
             <span class="brand-name">ZVON<small>STUDIO</small></span>
         </a>
-        ${isHome ? `<p class="brand-tagline eyebrow">AN INDEPENDENT CREATIVE HOUSE · ROMANIA</p>` : ""}
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open navigation">
+        ${isHome ? `<p class="brand-tagline eyebrow">UN STUDIO CREATIV INDEPENDENT · ROMÂNIA</p>` : ""}
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Deschide meniul">
             <span></span><span></span>
         </button>
         <div class="nav-menu" id="primary-menu">
-            <a class="nav-link" href="${root}">HOME</a>
+            <a class="nav-link" href="${root}">ACASĂ</a>
             <details class="nav-dropdown">
                 <summary>PHOTO BY M <span aria-hidden="true">⌄</span></summary>
                 <div class="nav-dropdown__menu">
-                    <a href="${root}photography/">All photography</a>
+                    <a href="${root}photography/">Toate galeriile foto</a>
                     ${photographyChapters.map((item) => `<a href="${root}photography/${item.slug}/">${escapeHtml(item.title)}</a>`).join("\n                    ")}
                     <a href="${root}photography/${christmasChapter.slug}/">${escapeHtml(christmasChapter.title)}</a>
                     ${filmCategories.map((item) => `<a href="${root}photography/${item.slug}/">${escapeHtml(item.title)}</a>`).join("\n                    ")}
@@ -234,28 +234,28 @@ function header(prefix, isHome) {
             <details class="nav-dropdown">
                 <summary>THE CREATIONS BY G <span aria-hidden="true">⌄</span></summary>
                 <div class="nav-dropdown__menu">
-                    <a href="${root}creations/">All collections</a>
+                    <a href="${root}creations/">Toate colecțiile</a>
                     ${creationCollections.map((item) => `<a href="${root}creations/${item.slug}/">${escapeHtml(item.title)}</a>`).join("\n                    ")}
                 </div>
             </details>
-            <a class="nav-link" href="${root}about/">ABOUT</a>
+            <a class="nav-link" href="${root}about/">DESPRE NOI</a>
             <a class="nav-link" href="${root}contact/">CONTACT</a>
             <div class="nav-actions">
                 <button class="icon-button" type="button" data-search-toggle="true"
-                        aria-expanded="false" aria-controls="site-search" aria-label="Open search">
+                        aria-expanded="false" aria-controls="site-search" aria-label="Deschide căutarea">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
                 </button>
-                <a class="icon-button" href="${root}creations/" aria-label="Browse collections">
+                <a class="icon-button" href="${root}creations/" aria-label="Explorează colecțiile">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>
                 </a>
             </div>
         </div>
         <div class="search-panel" id="site-search" hidden>
             <form action="${root}search/" method="get" role="search">
-                <label for="site-search-input">SEARCH THE STUDIO</label>
+                <label for="site-search-input">CAUTĂ ÎN STUDIO</label>
                 <div class="search-panel__field">
-                    <input id="site-search-input" type="search" name="q" placeholder="Weddings, handmade, home…" autocomplete="off"/>
-                    <button type="submit" aria-label="Submit search">${arrowIcon()}</button>
+                    <input id="site-search-input" type="search" name="q" placeholder="Nuntă, portret, decor…" autocomplete="off"/>
+                    <button type="submit" aria-label="Caută">${arrowIcon()}</button>
                 </div>
             </form>
         </div>
@@ -272,51 +272,51 @@ function footer(prefix) {
         ? `<a href="${escapeHtml(socialLinks.pinterest)}" target="_blank" rel="noopener noreferrer">Pinterest <span aria-hidden="true">↗</span></a>`
         : "";
     const socialFallback = !instagram && !pinterest
-        ? `<a href="${root}contact/">Social links coming soon</a>`
+        ? `<a href="${root}contact/">Linkurile sociale vor fi disponibile în curând</a>`
         : "";
 
     return `
 <footer class="site-footer" id="studio-footer">
     <div class="footer-grid content-section">
         <div class="footer-brand">
-            <a class="brand brand--footer" href="${root}" aria-label="Zvon Studio home">
+            <a class="brand brand--footer" href="${root}" aria-label="Zvon Studio - pagina principală">
                 <span class="brand-mark" aria-hidden="true"><img src="${root}images/brand/home/gabriela-initial.png" alt=""/></span>
                 <span class="brand-name">ZVON<small>STUDIO</small></span>
             </a>
-            <p>Two creative worlds.<br/>One thoughtful point of view.</p>
-            <span class="footer-location">ROMANIA</span>
+            <p>Două lumi creative.<br/>O singură viziune.</p>
+            <span class="footer-location">ROMÂNIA</span>
         </div>
         <div class="footer-column">
-            <p class="footer-label">EXPLORE</p>
-            <nav aria-label="Footer navigation">
+            <p class="footer-label">EXPLOREAZĂ</p>
+            <nav aria-label="Navigare subsol">
                 <a href="${root}photography/">Photo by M</a>
                 <a href="${root}programari/">Rezervă o ședință</a>
                 <a href="${root}creations/">The Creations by G</a>
-                <a href="${root}about/">About the studio</a>
+                <a href="${root}about/">Despre studio</a>
                 <a href="${root}contact/">Contact</a>
             </nav>
         </div>
         <div class="footer-column footer-social">
-            <p class="footer-label">FOLLOW THE STUDIO</p>
+            <p class="footer-label">URMĂREȘTE STUDIOUL</p>
             ${instagram}
             ${pinterest}
             ${socialFallback}
         </div>
         <div class="footer-newsletter">
-            <p class="footer-label">STUDIO NOTES</p>
-            <p>Occasional notes on stories, making and the things we love.</p>
-            <a class="footer-newsletter__link" href="${root}contact/">ASK TO JOIN THE LIST <span aria-hidden="true">↗</span></a>
+            <p class="footer-label">VEȘTI DIN STUDIO</p>
+            <p>Din când în când, vești despre povești, creații și lucrurile pe care le iubim.</p>
+            <a class="footer-newsletter__link" href="${root}contact/">SCRIE-NE PENTRU A TE ÎNSCRIE <span aria-hidden="true">↗</span></a>
         </div>
     </div>
     <div class="footer-bottom content-section">
         <span>© ${new Date().getFullYear()} ZVON STUDIO</span>
-        <span>ART. MEMORIES. CREATIONS.</span>
-        <a href="${root}contact/">CONTACT THE STUDIO</a>
+        <span>ARTĂ. EMOȚIE. AMINTIRI.</span>
+        <a href="${root}contact/">CONTACTEAZĂ STUDIOUL</a>
     </div>
 </footer>`;
 }
 
-function page({ title, description, body, depth = 0, isHome = false, includeSearchData = false, language = "en", stylesheet = "", extraFontFamily = "" }) {
+function page({ title, description, body, depth = 0, isHome = false, includeSearchData = false, language = "ro", stylesheet = "", extraFontFamily = "" }) {
     const root = rootPrefix(depth);
     const homePreload = isHome
         ? `<link rel="preload" as="image" href="${root}images/brand/home/lion.jpg" fetchpriority="high"/>`
@@ -340,7 +340,7 @@ function page({ title, description, body, depth = 0, isHome = false, includeSear
     ${stylesheet ? `<link rel="stylesheet" href="${root}css/${escapeHtml(stylesheet)}?v=${bookingStylesheetVersion}"/>` : ""}
 </head>
 <body data-root-prefix="${root}">
-    <div class="cursor-accent" aria-hidden="true"><span>VIEW</span></div>
+    <div class="cursor-accent" aria-hidden="true"><span>VEZI</span></div>
     ${isHome ? `<div class="preloader" hidden aria-hidden="true"><svg viewBox="0 0 120 140" aria-hidden="true"><text x="60" y="106" text-anchor="middle">G</text></svg></div>` : ""}
     ${header(root, isHome)}
     ${body}
@@ -355,7 +355,7 @@ function page({ title, description, body, depth = 0, isHome = false, includeSear
 function tile(item, prefix) {
     return `<a class="listing-tile" href="${escapeHtml(prefix + item.path)}">
     <span class="listing-tile__image">
-        <img src="${escapeHtml(prefix + `images/brand/${item.assetFolder}/${item.image || item.slug}.jpg`)}" alt="${escapeHtml(item.title + " editorial cover")}" loading="lazy"/>
+        <img src="${escapeHtml(prefix + `images/brand/${item.assetFolder}/${item.image || item.slug}.jpg`)}" alt="${escapeHtml(`Copertă ${item.title}`)}" loading="lazy"/>
     </span>
     <span class="listing-tile__number">${escapeHtml(item.number)}</span>
     <span class="listing-tile__title">${escapeHtml(item.cardTitle ?? item.title)}</span>
@@ -381,7 +381,7 @@ function listingPage({ title, eyebrow, description, items, comingSoon = false })
         <p class="landing-intro__summary">${escapeHtml(description)}</p>
     </section>
     <section class="listing-section content-section">
-        ${comingSoon ? `<div class="coming-soon-heading"><span class="coming-soon">Coming soon</span></div>` : ""}
+        ${comingSoon ? `<div class="coming-soon-heading"><span class="coming-soon">În curând</span></div>` : ""}
         <div class="listing-grid">${items.map((item) => tile(item, "../")).join("\n            ")}</div>
     </section>
 </main>`;
@@ -396,9 +396,9 @@ function relatedSection(slug, group, root) {
         .map((related) => ({ ...related, path: `${group}/${related.slug}/` }));
     return `<section class="detail-related content-section">
         <div class="section-heading">
-            <div><p class="eyebrow eyebrow--dark">${group === "photography" ? "PHOTOGRAPHY CHAPTERS" : "THE COLLECTIONS"}</p>
-                <h2>More from <em>${escapeHtml(parentLabel)}.</em></h2></div>
-            <a class="text-link" href="${root}${parentPath}">VIEW ALL <span class="text-link__icon">${arrowIcon()}</span></a>
+            <div><p class="eyebrow eyebrow--dark">${group === "photography" ? "GALERII FOTO" : "COLECȚIILE"}</p>
+                <h2>Mai multe din <em>${escapeHtml(parentLabel)}.</em></h2></div>
+            <a class="text-link" href="${root}${parentPath}">VEZI TOT <span class="text-link__icon">${arrowIcon()}</span></a>
         </div>
         <div class="chapter-grid">${siblings.map((related) => chapterTile(related, root)).join("\n            ")}</div>
     </section>`;
@@ -414,21 +414,21 @@ function detailPage(item, group) {
     return `<main class="landing-page${reels || galleryPhotos ? " film-catalog" : ""}">
     <section class="landing-detail${group === "photography" ? " landing-detail--films" : ""}">
         ${group === "photography" ? "" : `<div class="landing-detail__image">
-            <img src="${root}images/brand/${item.assetFolder}/${item.image || item.slug}.jpg" alt="${escapeHtml(item.title + " editorial cover")}" fetchpriority="high"/>
+            <img src="${root}images/brand/${item.assetFolder}/${item.image || item.slug}.jpg" alt="${escapeHtml(`Copertă ${item.title}`)}" fetchpriority="high"/>
         </div>`}
         <div class="landing-detail__copy">
             <p class="eyebrow eyebrow--dark">${escapeHtml(item.number)}</p>
-            ${item.comingSoon ? `<p class="coming-soon coming-soon--detail">Coming soon</p>` : ""}
+            ${item.comingSoon ? `<p class="coming-soon coming-soon--detail">În curând</p>` : ""}
             <h1>${escapeHtml(item.title)}</h1>
             <p>${escapeHtml(item.description)}</p>
-            <a class="text-link" href="${root}${parentPath}"><span class="text-link__icon text-link__icon--leading">${arrowIcon("left")}</span> BACK TO ${escapeHtml(parentLabel.toUpperCase())}</a>
+            <a class="text-link" href="${root}${parentPath}"><span class="text-link__icon text-link__icon--leading">${arrowIcon("left")}</span> ÎNAPOI LA ${escapeHtml(parentLabel.toUpperCase())}</a>
         </div>
     </section>
-    ${galleryPhotos ? `<section class="film-gallery content-section" aria-label="${escapeHtml(item.title)} photo gallery">
+    ${galleryPhotos ? `<section class="film-gallery content-section" aria-label="Galerie foto ${escapeHtml(item.title)}">
         <div class="christmas-gallery__grid">${galleryPhotos.map(({ photo, width, height }, index) => {
             const reelIndex = index % 2 === 1 ? (index - 1) / 2 : -1;
             const reel = reels?.[reelIndex];
-            return `<figure class="christmas-gallery__item"><img src="${root}images/brand/photography/${item.slug}-gallery/${photo}" alt="${escapeHtml(item.title)} photography" width="${width}" height="${height}" loading="lazy" decoding="async"/></figure>${reel ? galleryReel(`reel-${reel}`, `photography/reels/${reel}.jpg`, `${item.title}, videoclip ${reelIndex + 1}`, { caption: item.title }) : ""}`;
+            return `<figure class="christmas-gallery__item"><img src="${root}images/brand/photography/${item.slug}-gallery/${photo}" alt="Fotografie ${escapeHtml(item.title)}" width="${width}" height="${height}" loading="lazy" decoding="async"/></figure>${reel ? galleryReel(`reel-${reel}`, `photography/reels/${reel}.jpg`, `${item.title}, videoclip ${reelIndex + 1}`, { caption: item.title }) : ""}`;
         }).join("\n            ")}${(reels ?? []).slice(Math.floor(galleryPhotos.length / 2)).map((id, index) => galleryReel(`reel-${id}`, `photography/reels/${id}.jpg`, `${item.title}, videoclip ${Math.floor(galleryPhotos.length / 2) + index + 1}`, { caption: item.title })).join("\n            ")}</div>
     </section>` : ""}
     ${reels && !galleryPhotos ? `<section class="film-gallery content-section" aria-label="Videoclipuri ${escapeHtml(item.title)}">
@@ -446,22 +446,22 @@ function homePage() {
     <div class="home-veil" aria-hidden="true"><div class="home-veil__fabric"></div></div>
     <section class="home-hero" id="home" aria-labelledby="hero-title">
         <div class="hero-inner content-section">
-            <nav class="hero-index" aria-label="Homepage sections">
-                <a href="#home" aria-label="01 - Home">01</a>
-                <a href="#studio-worlds" aria-label="02 - Explore the studio">02</a>
-                <a href="#photography-chapters" aria-label="03 - Photography chapters">03</a>
-                <a href="#creation-collections" aria-label="04 - Creation collections">04</a>
+            <nav class="hero-index" aria-label="Secțiunile paginii principale">
+                <a href="#home" aria-label="01 - Acasă">01</a>
+                <a href="#studio-worlds" aria-label="02 - Explorează studioul">02</a>
+                <a href="#photography-chapters" aria-label="03 - Galerii foto">03</a>
+                <a href="#creation-collections" aria-label="04 - Colecții">04</a>
             </nav>
             <div class="hero-copy">
-                <p class="eyebrow">AN INDEPENDENT CREATIVE HOUSE · ROMANIA</p>
-                <h1 id="hero-title"><em>ART.</em><br/>MEMORIES.<br/><em>CREATIONS.</em></h1>
-                <p class="hero-tagline">CAPTURING MOMENTS. CRAFTING STORIES.</p>
+                <p class="eyebrow">UN STUDIO CREATIV INDEPENDENT · ROMÂNIA</p>
+                <h1 id="hero-title"><em>ARTĂ.</em><br/>EMOȚIE.<br/><em>AMINTIRI.</em></h1>
+                <p class="hero-tagline">SURPRINDEM MOMENTE. CREĂM POVEȘTI.</p>
                 <div class="hero-actions">
-                    <a class="button button--gold" href="#studio-worlds">EXPLORE THE STUDIO <span class="button__icon">${arrowIcon()}</span></a>
-                    <a class="button button--outline" href="${root}about/">OUR STORY</a>
+                    <a class="button button--gold" href="#studio-worlds">DESCOPERĂ STUDIOUL <span class="button__icon">${arrowIcon()}</span></a>
+                    <a class="button button--outline" href="${root}about/">POVESTEA NOASTRĂ</a>
                 </div>
                 <a class="hero-seasonal" href="${root}programari/">
-                    <span><span class="hero-seasonal__label">O POVESTE DE IARNĂ</span><strong lang="en">Christmas Photo Shoot</strong></span>
+                    <span><span class="hero-seasonal__label">O POVESTE DE IARNĂ</span><strong>Ședință foto de Crăciun</strong></span>
                     <span class="hero-seasonal__action">REZERVĂ ACUM <span aria-hidden="true">→</span></span>
                 </a>
             </div>
@@ -480,24 +480,24 @@ function homePage() {
             </div>
         </div>
     </section>
-    <section class="worlds content-section" id="studio-worlds" aria-label="Explore the studio">
+    <section class="worlds content-section" id="studio-worlds" aria-label="Descoperă studioul">
         <a class="world-panel world-panel--photo" href="${root}photography/">
             <img class="world-panel__monogram" src="${root}images/brand/home/maria-initial.png" alt="" aria-hidden="true"/>
             <span class="world-panel__title">PHOTO <em>by <img class="world-panel__title-initial" src="${root}images/brand/home/maria-initial.png" alt="M"/></em></span>
-            <span class="world-panel__subtitle">Every frame tells a story.</span>
-            <span class="world-panel__description">WEDDINGS · PORTRAITS · EVENTS · FILMS</span>
+            <span class="world-panel__subtitle">Fiecare cadru spune o poveste.</span>
+            <span class="world-panel__description">NUNTĂ · PORTRET · SCURTMETRAJE</span>
             <span class="world-panel__signature world-panel__signature--photo">
                 <img src="${root}images/brand/home/maria-watermark.png" alt="Maria Ghiliman Photography"/>
             </span>
-            <span class="world-panel__link">DISCOVER THE STORIES <span class="circle-arrow" aria-hidden="true">${arrowIcon()}</span></span>
+            <span class="world-panel__link">DESCOPERĂ POVEȘTILE <span class="circle-arrow" aria-hidden="true">${arrowIcon()}</span></span>
         </a>
         <a class="world-panel world-panel--creations" href="${root}creations/">
             <img class="world-panel__monogram" src="${root}images/brand/home/gabriela-initial.png" alt="" aria-hidden="true"/>
             <span class="world-panel__title">THE CREATIONS <em>by <img class="world-panel__title-initial" src="${root}images/brand/home/gabriela-initial.png" alt="G"/></em></span>
-            <span class="world-panel__subtitle">Handmade. Curated. Timeless.</span>
-            <span class="world-panel__description">CREATIVE PIECES FOR YOU, YOUR HOME &amp; THE SEASONS.</span>
-            <span class="coming-soon coming-soon--panel">Coming soon</span>
-            <span class="world-panel__link">EXPLORE THE COLLECTIONS <span class="circle-arrow" aria-hidden="true">${arrowIcon()}</span></span>
+            <span class="world-panel__subtitle">Lucrate manual. Alese cu grijă. Atemporale.</span>
+            <span class="world-panel__description">CREAȚII PENTRU TINE, CASA TA ȘI FIECARE ANOTIMP.</span>
+            <span class="coming-soon coming-soon--panel">În curând</span>
+            <span class="world-panel__link">DESCOPERĂ COLECȚIILE <span class="circle-arrow" aria-hidden="true">${arrowIcon()}</span></span>
         </a>
     </section>
     <section class="christmas-feature content-section" aria-labelledby="christmas-feature-title" lang="ro">
@@ -513,23 +513,23 @@ function homePage() {
     </section>
     <section class="chapters content-section" id="photography-chapters">
         <div class="section-heading">
-            <div><p class="eyebrow eyebrow--dark">PHOTO BY M · PHOTOGRAPHY &amp; FILMS</p><h2>Stories in <em>chapters.</em></h2></div>
-            <a class="text-link" href="${root}photography/">VIEW ALL STORIES <span class="text-link__icon">${arrowIcon()}</span></a>
+            <div><p class="eyebrow eyebrow--dark">PHOTO BY M · FOTOGRAFIE ȘI FILM</p><h2>Povești în <em>imagini.</em></h2></div>
+            <a class="text-link" href="${root}photography/">VEZI TOATE POVEȘTILE <span class="text-link__icon">${arrowIcon()}</span></a>
         </div>
         <div class="chapter-carousel">
-            <div class="chapter-carousel__track" id="photography-carousel" aria-label="Photography categories" tabindex="0">${[...photographyChapters, christmasChapter, ...filmCategories].map((item) => chapterTile({ ...item, path: `photography/${item.slug}/` }, root)).join("\n            ")}</div>
+            <div class="chapter-carousel__track" id="photography-carousel" aria-label="Categorii foto" tabindex="0">${[...photographyChapters, christmasChapter, ...filmCategories].map((item) => chapterTile({ ...item, path: `photography/${item.slug}/` }, root)).join("\n            ")}</div>
             <div class="chapter-carousel__controls">
-                <button type="button" data-chapter-scroll="-1" aria-controls="photography-carousel" aria-label="Previous categories">${arrowIcon("left")}</button>
-                <button type="button" data-chapter-scroll="1" aria-controls="photography-carousel" aria-label="Next categories">${arrowIcon()}</button>
+                <button type="button" data-chapter-scroll="-1" aria-controls="photography-carousel" aria-label="Categoriile anterioare">${arrowIcon("left")}</button>
+                <button type="button" data-chapter-scroll="1" aria-controls="photography-carousel" aria-label="Categoriile următoare">${arrowIcon()}</button>
             </div>
         </div>
     </section>
     <section class="collections content-section" id="creation-collections">
         <div class="section-heading">
-            <div><p class="eyebrow eyebrow--dark">THE CREATIONS BY G · MADE WITH HEART</p><h2>Objects with <em>meaning.</em></h2></div>
-            <a class="text-link" href="${root}creations/">VIEW ALL COLLECTIONS <span class="text-link__icon">${arrowIcon()}</span></a>
+            <div><p class="eyebrow eyebrow--dark">THE CREATIONS BY G · CREATE CU SUFLET</p><h2>Obiecte cu <em>poveste.</em></h2></div>
+            <a class="text-link" href="${root}creations/">VEZI TOATE COLECȚIILE <span class="text-link__icon">${arrowIcon()}</span></a>
         </div>
-        ${creationCollections.every((item) => item.comingSoon) ? `<div class="coming-soon-heading"><span class="coming-soon">Coming soon</span></div>` : ""}
+        ${creationCollections.every((item) => item.comingSoon) ? `<div class="coming-soon-heading"><span class="coming-soon">În curând</span></div>` : ""}
         <div class="chapter-grid">${creationCollections.map((item) => chapterTile({ ...item, path: `creations/${item.slug}/` }, root)).join("\n            ")}</div>
     </section>
     <dialog class="video-dialog video-dialog--portrait" id="video-dialog" lang="ro" aria-label="Atelierul lui Moș Crăciun 2025">
@@ -553,11 +553,11 @@ function galleryReel(stem, poster, title, { caption, autoplay = false }) {
                         </svg>
                     </button>
                 </div>
-                <figcaption class="christmas-gallery__tag" lang="en">${escapeHtml(caption)}</figcaption>
+                <figcaption class="christmas-gallery__tag">${escapeHtml(caption)}</figcaption>
             </figure>`;
 }
 
-function christmasReel(reel, title, { caption = "Christmas memories", autoplay = false } = {}) {
+function christmasReel(reel, title, { caption = "Amintiri de Crăciun", autoplay = false } = {}) {
     const stem = `christmas-reel-${reel}`;
     return galleryReel(stem, `photography/christmas/reels/${stem}.jpg`, title, { caption, autoplay });
 }
@@ -590,13 +590,14 @@ function christmasGalleryPage() {
     return `<main class="landing-page christmas-catalog">
     <section class="christmas-announcement content-section" aria-labelledby="christmas-announcement-title">
         <div class="christmas-announcement__content">
-            <div lang="en">
-                <p class="eyebrow">Christmas 2026 · Coming soon</p>
-                <h1 id="christmas-announcement-title">Get ready for <em>a little magic.</em></h1>
-                <p class="christmas-announcement__intro">While we prepare this year’s set, take a look back at our 2025 Christmas studio.</p>
+            <div>
+                <p class="eyebrow">O POVESTE DE IARNĂ</p>
+                <h1 id="christmas-announcement-title">Atelierul lui <em>Moș Crăciun</em></h1>
+                <p class="christmas-announcement__intro">Artă. Emoție. Amintiri.</p>
+                <p class="christmas-announcement__intro">Crăciun 2026 · În curând. Până pregătim noul decor, retrăiește magia din 2025.</p>
             </div>
         </div>
-        ${christmasReel("1", "Decorul de Crăciun 2025", { caption: "Christmas 2025 · Behind the scenes", autoplay: true })}
+        ${christmasReel("1", "Decorul de Crăciun 2025", { caption: "Crăciun 2025 · Din culise", autoplay: true })}
         ${christmasBookingLink()}
     </section>
     <nav class="christmas-years content-section" aria-label="Alege ediția de Crăciun">
@@ -612,14 +613,14 @@ function christmasGalleryPage() {
 function searchPage() {
     return `<main class="landing-page">
     <section class="landing-intro content-section">
-        <p class="eyebrow eyebrow--dark" data-search-eyebrow>SEARCH THE STUDIO</p>
-        <h1 data-search-title>Explore the studio</h1>
+        <p class="eyebrow eyebrow--dark" data-search-eyebrow>CAUTĂ ÎN STUDIO</p>
+        <h1 data-search-title>Descoperă studioul</h1>
         <p class="search-query" data-search-query hidden></p>
-        <p class="landing-intro__summary" data-search-summary>Explore photography chapters and creative collections.</p>
+        <p class="landing-intro__summary" data-search-summary>Descoperă galeriile foto și colecțiile creative.</p>
     </section>
     <section class="listing-section content-section">
         <div class="listing-grid" data-search-results aria-live="polite"></div>
-        <p class="empty-search" data-search-empty hidden>No stories matched that search. Try another word or browse the studio below.</p>
+        <p class="empty-search" data-search-empty hidden>Nu am găsit rezultate. Încearcă alt cuvânt sau descoperă studioul mai jos.</p>
         <div class="search-return">
             <a class="text-link" href="../photography/">PHOTO BY M</a>
             <a class="text-link" href="../creations/">THE CREATIONS BY G</a>
@@ -686,7 +687,7 @@ await cp(publicRoot, outputRoot, { recursive: true });
 
 await writePage("index.html", page({
     title: "Zvon Studio",
-    description: "Photo by M and The Creations by G — photography, films and handmade collections from Romania.",
+    description: "Photo by M și The Creations by G — fotografie, filme și colecții lucrate manual în România.",
     body: homePage(),
     isHome: true,
     includeSearchData: true
@@ -694,11 +695,11 @@ await writePage("index.html", page({
 
 await writePage("photography/index.html", page({
     title: "Photo by M",
-    description: "Every frame tells a story. Explore the studio's photography chapters.",
+    description: "Fiecare cadru spune o poveste. Descoperă galeriile foto ale studioului.",
     body: listingPage({
         title: "Photo by M",
-        eyebrow: "PHOTOGRAPHY & FILMS",
-        description: "Every frame tells a story. Explore the studio's photography chapters.",
+        eyebrow: "FOTOGRAFIE ȘI FILM",
+        description: "Fiecare cadru spune o poveste. Descoperă galeriile foto ale studioului.",
         items: [
             ...photographyChapters.map((item) => ({ ...item, path: `photography/${item.slug}/` })),
             { ...christmasChapter, path: `photography/${christmasChapter.slug}/` },
@@ -710,11 +711,11 @@ await writePage("photography/index.html", page({
 
 await writePage("creations/index.html", page({
     title: "The Creations by G",
-    description: "A collection of creative pieces for you, your home and the seasons you love.",
+    description: "O colecție de creații pentru tine, casa ta și anotimpurile pe care le iubești.",
     body: listingPage({
         title: "The Creations by G",
-        eyebrow: "HANDMADE. CURATED. TIMELESS.",
-        description: "A collection of creative pieces for you, your home and the seasons you love.",
+        eyebrow: "LUCRATE MANUAL. ALESE CU GRIJĂ. ATEMPORALE.",
+        description: "O colecție de creații pentru tine, casa ta și anotimpurile pe care le iubești.",
         comingSoon: creationCollections.every((item) => item.comingSoon),
         items: creationCollections.map((item) => ({ ...item, path: `creations/${item.slug}/` }))
     }),
@@ -759,8 +760,8 @@ for (const item of creationCollections) {
 }
 
 await writePage("search/index.html", page({
-    title: "Search the studio",
-    description: "Search photography chapters and creative collections.",
+    title: "Caută în studio",
+    description: "Caută în galeriile foto și colecțiile creative.",
     body: searchPage(),
     depth: 1,
     includeSearchData: true
@@ -777,24 +778,24 @@ await writePage("programari/index.html", page({
 
 for (const section of ["about", "contact"]) {
     await writePage(`${section}/index.html`, page({
-        title: "Coming in the next phase",
-        description: "Zvon Studio — photography, films and handmade collections.",
-        body: `<main><section class="closing foundation-page"><p class="eyebrow">FOUNDATION PHASE</p><h2>Module coming<br/><em>in the next phase.</em></h2><a class="button button--gold" href="../">RETURN HOME</a></section></main>`,
+        title: "În curând",
+        description: "Zvon Studio — fotografie, filme și colecții lucrate manual.",
+        body: `<main><section class="closing foundation-page"><p class="eyebrow">ÎN CURÂND</p><h2>Această pagină<br/><em>este în pregătire.</em></h2><a class="button button--gold" href="../">ÎNAPOI ACASĂ</a></section></main>`,
         depth: 1
     }));
 }
 
 await writePage("closet/index.html", `<!DOCTYPE html>
-<html lang="en">
-<head><meta charset="UTF-8"/><meta http-equiv="refresh" content="0;url=../creations/shop-my-closet/"/><link rel="canonical" href="../creations/shop-my-closet/"/><title>Shop My Closet | Zvon Studio</title></head>
-<body><p>Redirecting to <a href="../creations/shop-my-closet/">Shop My Closet</a>…</p><script>window.location.replace("../creations/shop-my-closet/");</script></body>
+<html lang="ro">
+<head><meta charset="UTF-8"/><meta http-equiv="refresh" content="0;url=../creations/shop-my-closet/"/><link rel="canonical" href="../creations/shop-my-closet/"/><title>Din garderobă | Zvon Studio</title></head>
+<body><p>Te redirecționăm către <a href="../creations/shop-my-closet/">Din garderobă</a>…</p><script>window.location.replace("../creations/shop-my-closet/");</script></body>
 </html>
 `);
 
 await writePage("404.html", page({
-    title: "Page not found",
-    description: "The page you are looking for could not be found.",
-    body: `<main><section class="closing foundation-page"><p class="eyebrow">404 · PAGE NOT FOUND</p><h2>This story<br/><em>isn't here.</em></h2><a class="button button--gold" href="./">RETURN HOME</a></section></main>`
+    title: "Pagina nu a fost găsită",
+    description: "Pagina pe care o cauți nu a fost găsită.",
+    body: `<main><section class="closing foundation-page"><p class="eyebrow">404 · PAGINA NU A FOST GĂSITĂ</p><h2>Această poveste<br/><em>nu este aici.</em></h2><a class="button button--gold" href="./">ÎNAPOI ACASĂ</a></section></main>`
 }));
 
 console.log(`Built ${allItems.length + 9} static pages and copied site assets to dist/.`);
