@@ -117,9 +117,9 @@ const christmasChapter = {
 
 const filmCategories = [
     { slug: "paste", number: "POVEȘTI DE PRIMĂVARĂ", title: "Paște 2025", description: "Momente de primăvară surprinse în imagini.", assetFolder: "photography", image: "reels/DIRUHvSopHp", reels: ["DIRUHvSopHp", "DIbsIftISFG", "DIg2udaMb1y"] },
-    { slug: "produse", number: "DETALII CU POVESTE", title: "Produse", description: "Povești vizuale despre produse și detaliile lor.", assetFolder: "photography", image: "produse-gallery/produse-2026-08" },
+    { slug: "produse", number: "DETALII CU POVESTE", title: "Produse", description: "Povești vizuale despre produse și detaliile lor.", assetFolder: "photography", image: "produse-gallery/produse-2026-08", reels: ["DJZbSnjtHJC", "DQ9iZ8OjN8O"] },
     { slug: "couple", number: "POVEȘTI ÎN DOI", title: "Couple", description: "Momente și povești în doi.", assetFolder: "photography", image: "reels/DNBaNe9t7Bm", reels: ["DNBaNe9t7Bm"] },
-    { slug: "diverse-tematici", number: "MOMENTE SPECIALE", title: "Diverse tematici", description: "Povești și momente de sărbătoare.", assetFolder: "photography", image: "reels/DeUH1OvoFE8" }
+    { slug: "diverse-tematici", number: "MOMENTE SPECIALE", title: "Diverse tematici", description: "Povești și momente de sărbătoare.", assetFolder: "photography", image: "reels/DeUH1OvoFE8", reels: ["DeUH1OvoFE8"] }
 ];
 const weddingReels = ["DMA9rvKoJFa", "DfKnzpzRYV7", "DYr9MVHs0xo", "DMS2ZhVsopw"];
 

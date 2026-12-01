@@ -116,7 +116,7 @@ test("builds a self-contained static site with every current route", async () =>
             assert.ok(page.includes(`src="../../images/brand/photography/${slug}-gallery/${name}"`), name);
             await assert.doesNotReject(readFile(path.join(projectRoot, "dist/images/brand/photography", `${slug}-gallery`, name)));
         }
-        if (slug !== "weddings") assert.doesNotMatch(page, /<source src="\.\.\/\.\.\/videos\/reel-/);
+        if (slug === "portraits") assert.doesNotMatch(page, /<source src="\.\.\/\.\.\/videos\/reel-/);
     }
     const weddings = await readFile(path.join(projectRoot, "dist/photography/weddings/index.html"), "utf8");
     for (const slug of ["weddings", "portraits", "events-films"]) {
@@ -136,7 +136,9 @@ test("builds a self-contained static site with every current route", async () =>
 
     for (const [slug, ids] of [
         ["paste", ["DIRUHvSopHp", "DIbsIftISFG", "DIg2udaMb1y"]],
+        ["produse", ["DJZbSnjtHJC", "DQ9iZ8OjN8O"]],
         ["couple", ["DNBaNe9t7Bm"]],
+        ["diverse-tematici", ["DeUH1OvoFE8"]],
         ["weddings", ["DMA9rvKoJFa", "DfKnzpzRYV7", "DYr9MVHs0xo", "DMS2ZhVsopw"]]
     ]) {
         const category = await readFile(path.join(projectRoot, "dist", "photography", slug, "index.html"), "utf8");
