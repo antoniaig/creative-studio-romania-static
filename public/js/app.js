@@ -12,6 +12,16 @@ const cursorAccent = document.querySelector(".cursor-accent");
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 const preloader = document.querySelector(".preloader");
 
+document.querySelectorAll("[data-chapter-scroll]").forEach((button) => {
+    button.addEventListener("click", () => {
+        const track = document.getElementById(button.getAttribute("aria-controls"));
+        const tile = track?.querySelector(".chapter-tile");
+        if (!track || !tile) return;
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        track.scrollBy({ left: Number(button.dataset.chapterScroll) * (tile.getBoundingClientRect().width + gap), behavior: reducedMotion.matches ? "auto" : "smooth" });
+    });
+});
+
 const searchResults = document.querySelector("[data-search-results]");
 if (searchResults) {
     const items = Array.isArray(window.STUDIO_ITEMS) ? window.STUDIO_ITEMS : [];

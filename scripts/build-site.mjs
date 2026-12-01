@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outputRoot = path.join(projectRoot, "dist");
 const publicRoot = path.join(projectRoot, "public");
+const photoGalleries = JSON.parse(await readFile(path.join(projectRoot, "scripts", "photo-galleries.json"), "utf8"));
 const stylesheetVersion = createHash("sha256")
     .update(await readFile(path.join(publicRoot, "css", "studio.css")))
     .digest("hex")
@@ -68,36 +69,41 @@ const bookingStylesheetVersion = createHash("sha256")
     .digest("hex")
     .slice(0, 12);
 
-const photographyChapters = [
+const allPhotographyChapters = [
     {
         slug: "weddings",
         number: "CHAPTER I",
         title: "Weddings",
         description: "Intimate celebrations and the moments in between.",
-        assetFolder: "photography"
+        assetFolder: "photography",
+        image: "weddings-gallery/weddings-2026-48"
     },
     {
         slug: "portraits",
         number: "CHAPTER II",
         title: "Portraits",
         description: "Personal portraits shaped by natural light and feeling.",
-        assetFolder: "photography"
+        assetFolder: "photography",
+        image: "portraits-gallery/portraits-2026-29"
     },
     {
         slug: "family",
         number: "CHAPTER III",
         title: "Family",
         description: "The people, seasons and small rituals that make a life.",
-        assetFolder: "photography"
+        assetFolder: "photography",
+        hidden: true
     },
     {
         slug: "events-films",
-        number: "CHAPTER IV",
+        number: "CHAPTER III",
         title: "Events & Films",
         description: "Gatherings, movement and stories seen in motion.",
-        assetFolder: "photography"
+        assetFolder: "photography",
+        image: "events-films-cover"
     }
 ];
+const photographyChapters = allPhotographyChapters.filter((item) => !item.hidden);
 
 const christmasChapter = {
     slug: "craciun",
@@ -111,12 +117,11 @@ const christmasChapter = {
 
 const filmCategories = [
     { slug: "paste", number: "POVEȘTI DE PRIMĂVARĂ", title: "Paște 2025", description: "Momente de primăvară surprinse în imagini.", assetFolder: "photography", image: "reels/DIRUHvSopHp", reels: ["DIRUHvSopHp", "DIbsIftISFG", "DIg2udaMb1y"] },
-    { slug: "produse", number: "DETALII CU POVESTE", title: "Produse", description: "Povești vizuale despre produse și detaliile lor.", assetFolder: "photography", image: "reels/DJZbSnjtHJC", reels: ["DJZbSnjtHJC", "DQ9iZ8OjN8O"] },
+    { slug: "produse", number: "DETALII CU POVESTE", title: "Produse", description: "Povești vizuale despre produse și detaliile lor.", assetFolder: "photography", image: "produse-gallery/produse-2026-08", reels: ["DJZbSnjtHJC", "DQ9iZ8OjN8O"] },
     { slug: "couple", number: "POVEȘTI ÎN DOI", title: "Couple", description: "Momente și povești în doi.", assetFolder: "photography", image: "reels/DNBaNe9t7Bm", reels: ["DNBaNe9t7Bm"] },
     { slug: "diverse-tematici", number: "MOMENTE SPECIALE", title: "Diverse tematici", description: "Povești și momente de sărbătoare.", assetFolder: "photography", image: "reels/DeUH1OvoFE8", reels: ["DeUH1OvoFE8"] }
 ];
 const weddingReels = ["DMA9rvKoJFa", "DfKnzpzRYV7", "DYr9MVHs0xo", "DMS2ZhVsopw"];
-const weddingLandscapePhotos = new Set([2, 3, 4, 7, 10, 11, 12, 13, 15, 17, 31, 32, 33, 34, 35, 38, 39, 43, 45, 46, 47, 48, 50]);
 
 const creationCollections = [
     {
@@ -383,23 +388,14 @@ function detailPage(item, group) {
     const siblings = (group === "photography" ? [...photographyChapters, christmasChapter, ...filmCategories] : creationCollections)
         .filter((related) => related.slug !== item.slug)
         .map((related) => ({ ...related, path: `${group}/${related.slug}/` }));
-    const reels = group === "photography" && item.slug === "weddings" ? weddingReels : item.reels;
-    const weddingPhotos = group === "photography" && item.slug === "weddings"
-        ? Array.from({ length: 50 }, (_, index) => {
-            const number = index + 1;
-            const landscape = weddingLandscapePhotos.has(number);
-            return {
-                photo: `wedding-${String(number).padStart(2, "0")}.jpg`,
-                width: landscape ? 1600 : 1066,
-                height: landscape ? 1066 : 1600
-            };
-        })
-        : [];
+    const reels = group === "photography" && ["weddings", "events-films"].includes(item.slug) ? weddingReels : item.reels;
+    const galleryPhotos = group === "photography" ? photoGalleries[item.slug] : undefined;
+    const isWedding = group === "photography" && item.slug === "weddings";
     const depth = 2;
     const root = rootPrefix(depth);
     return `<main class="landing-page${reels ? " film-catalog" : ""}">
-    <section class="landing-detail${item.reels ? " landing-detail--films" : ""}">
-        ${item.reels ? "" : `<div class="landing-detail__image">
+    <section class="landing-detail${group === "photography" ? " landing-detail--films" : ""}">
+        ${group === "photography" ? "" : `<div class="landing-detail__image">
             <img src="${root}images/brand/${item.assetFolder}/${item.image || item.slug}.jpg" alt="${escapeHtml(item.title + " editorial cover")}" fetchpriority="high"/>
         </div>`}
         <div class="landing-detail__copy">
@@ -410,10 +406,14 @@ function detailPage(item, group) {
             <a class="text-link" href="${root}${parentPath}"><span class="text-link__icon text-link__icon--leading">${arrowIcon("left")}</span> BACK TO ${escapeHtml(parentLabel.toUpperCase())}</a>
         </div>
     </section>
-    ${weddingPhotos.length ? `<section class="film-gallery content-section" aria-label="Wedding photographs">
-        <div class="christmas-gallery__grid">${weddingPhotos.map(({ photo, width, height }) => `<figure class="christmas-gallery__item"><img src="${root}images/brand/photography/weddings/${photo}" alt="Wedding photography" width="${width}" height="${height}" loading="lazy" decoding="async"/></figure>`).join("\n            ")}</div>
+    ${galleryPhotos ? `<section class="film-gallery content-section" aria-label="${escapeHtml(item.title)} photo gallery">
+        <div class="christmas-gallery__grid">${galleryPhotos.map(({ photo, width, height }, index) => {
+            const reelIndex = isWedding && index % 2 === 1 ? (index - 1) / 2 : -1;
+            const reel = weddingReels[reelIndex];
+            return `<figure class="christmas-gallery__item"><img src="${root}images/brand/photography/${item.slug}-gallery/${photo}" alt="${escapeHtml(item.title)} photography" width="${width}" height="${height}" loading="lazy" decoding="async"/></figure>${reel ? galleryReel(`reel-${reel}`, `photography/reels/${reel}.jpg`, `${item.title}, videoclip ${reelIndex + 1}`, { caption: item.title }) : ""}`;
+        }).join("\n            ")}</div>
     </section>` : ""}
-    ${reels ? `<section class="film-gallery content-section" aria-label="Videoclipuri ${escapeHtml(item.title)}">
+    ${reels && !isWedding ? `<section class="film-gallery content-section" aria-label="Videoclipuri ${escapeHtml(item.title)}">
         <div class="christmas-gallery__grid christmas-gallery__grid--films">${reels.map((id, index) => galleryReel(`reel-${id}`, `photography/reels/${id}.jpg`, `${item.title}, videoclip ${index + 1}`, { caption: item.title })).join("\n            ")}</div>
     </section>` : ""}
     <section class="detail-related content-section">
@@ -474,7 +474,7 @@ function homePage() {
             <img class="world-panel__monogram" src="${root}images/brand/home/maria-initial.png" alt="" aria-hidden="true"/>
             <span class="world-panel__title">PHOTO <em>by <img class="world-panel__title-initial" src="${root}images/brand/home/maria-initial.png" alt="M"/></em></span>
             <span class="world-panel__subtitle">Every frame tells a story.</span>
-            <span class="world-panel__description">WEDDINGS · PORTRAITS · FAMILY · EVENTS · FILMS</span>
+            <span class="world-panel__description">WEDDINGS · PORTRAITS · EVENTS · FILMS</span>
             <span class="world-panel__signature world-panel__signature--photo">
                 <img src="${root}images/brand/home/maria-watermark.png" alt="Maria Ghiliman Photography"/>
             </span>
@@ -505,7 +505,13 @@ function homePage() {
             <div><p class="eyebrow eyebrow--dark">PHOTO BY M · PHOTOGRAPHY &amp; FILMS</p><h2>Stories in <em>chapters.</em></h2></div>
             <a class="text-link" href="${root}photography/">VIEW ALL STORIES <span class="text-link__icon">${arrowIcon()}</span></a>
         </div>
-        <div class="chapter-grid">${photographyChapters.map((item) => chapterTile({ ...item, path: `photography/${item.slug}/` }, root)).join("\n            ")}</div>
+        <div class="chapter-carousel">
+            <div class="chapter-carousel__track" id="photography-carousel" aria-label="Photography categories" tabindex="0">${[...photographyChapters, christmasChapter, ...filmCategories].map((item) => chapterTile({ ...item, path: `photography/${item.slug}/` }, root)).join("\n            ")}</div>
+            <div class="chapter-carousel__controls">
+                <button type="button" data-chapter-scroll="-1" aria-controls="photography-carousel" aria-label="Previous categories">${arrowIcon("left")}</button>
+                <button type="button" data-chapter-scroll="1" aria-controls="photography-carousel" aria-label="Next categories">${arrowIcon()}</button>
+            </div>
+        </div>
     </section>
     <section class="collections content-section" id="creation-collections">
         <div class="section-heading">
@@ -703,7 +709,7 @@ await writePage("creations/index.html", page({
     depth: 1
 }));
 
-for (const item of photographyChapters) {
+for (const item of allPhotographyChapters) {
     await writePage(`photography/${item.slug}/index.html`, page({
         title: item.title,
         description: item.description,

@@ -214,6 +214,11 @@ img { display: block; max-width: 100%; }
 .text-link:hover .arrow-icon { transform: translateX(2px); }
 .text-link:hover .arrow-icon--left { transform: rotate(180deg) translateX(2px); }
 .chapter-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.chapter-carousel__track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 42px) / 4); gap: 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-color: #ba956d transparent; scrollbar-width: thin; }
+.chapter-carousel__track .chapter-tile { scroll-snap-align: start; }
+.chapter-carousel__controls { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.chapter-carousel__controls button { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 1px solid #ba956d; border-radius: 50%; background: transparent; color: #78512f; cursor: pointer; }
+.chapter-carousel__controls button:hover, .chapter-carousel__controls button:focus-visible { background: #78512f; color: #fffaf5; }
 .chapter-tile { position: relative; min-height: 175px; display: flex; align-items: end; justify-content: space-between; gap: 10px; padding: 25px; border-radius: 3px; overflow: hidden; color: white; background: #493328; }
 .chapter-tile::after { position: absolute; inset: 0; content: ""; background: linear-gradient(0deg, #1d130fdb, #1d130f18 90%); }
 .chapter-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -230,6 +235,9 @@ img { display: block; max-width: 100%; }
 .listing-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; }
 .listing-tile__image { width: 100%; aspect-ratio: 4 / 3; overflow: hidden; }
 .listing-tile__image img { width: 100%; height: 100%; object-fit: cover; }
+.chapter-tile img[src$="/weddings-2026-48.jpg"], .listing-tile__image img[src$="/weddings-2026-48.jpg"] { object-position: 70% 75%; }
+.chapter-tile img[src$="/portraits-2026-29.jpg"], .listing-tile__image img[src$="/portraits-2026-29.jpg"] { object-position: 50% 40%; }
+.chapter-tile img[src$="/produse-2026-08.jpg"], .listing-tile__image img[src$="/produse-2026-08.jpg"] { object-position: 50% 70%; }
 .listing-tile__number { margin-top: 10px; color: #a37446; font-size: 10px; letter-spacing: .15em; }
 .listing-tile__title { font: 30px var(--serif); }
 .listing-tile__description { font-size: 13px; line-height: 1.6; }
@@ -312,6 +320,7 @@ img { display: block; max-width: 100%; }
     .christmas-announcement .christmas-gallery__item { width: min(76%, 225px); }
     .christmas-gallery__grid--films { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .chapter-grid, .listing-grid { grid-template-columns: repeat(2, 1fr); }
+    .chapter-carousel__track { grid-auto-columns: minmax(210px, 72%); }
     .chapter-tile { min-height: 160px; padding: 16px; }
     .chapter-tile__title { font-size: 23px; }
     .circle-arrow, .listing-tile__arrow { width: auto; height: auto; border: 0; border-radius: 0; background: transparent; color: #e2b77f; }

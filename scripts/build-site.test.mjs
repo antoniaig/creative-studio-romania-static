@@ -74,6 +74,12 @@ test("builds a self-contained static site with every current route", async () =>
     assert.match(home, /href="\.\/css\/studio\.css\?v=[a-f0-9]{12}"/);
     assert.match(home, /rel="preload" as="image" href="\.\/images\/brand\/home\/lion\.jpg" fetchpriority="high"/);
     assert.match(home, /VIEW ALL STORIES <span class="text-link__icon"><svg class="arrow-icon"/);
+    const carousel = home.match(/<div class="chapter-carousel__track"[\s\S]*?<\/div>\s*<div class="chapter-carousel__controls">/)?.[0] ?? "";
+    for (const slug of ["weddings", "portraits", "events-films", "craciun", "paste", "produse", "couple", "diverse-tematici"]) {
+        assert.ok(carousel.includes(`href="./photography/${slug}/"`), slug);
+    }
+    assert.doesNotMatch(home, /photography\/family\/|WEDDINGS · PORTRAITS · FAMILY/);
+    assert.match(home, /data-chapter-scroll="-1"[\s\S]*?data-chapter-scroll="1"/);
     assert.match(home, /VIEW ALL COLLECTIONS <span class="text-link__icon"><svg class="arrow-icon"/);
     assert.match(home, /class="coming-soon-heading"><span class="coming-soon">Coming soon<\/span><\/div>\s*<div class="chapter-grid">/);
 
@@ -95,16 +101,33 @@ test("builds a self-contained static site with every current route", async () =>
     assert.match(photography, /class="listing-tile__arrow" aria-hidden="true"><svg class="arrow-icon"/);
     assert.match(photography, /<a class="listing-tile" href="\.\.\/photography\/craciun\/">[\s\S]*?src="\.\.\/images\/brand\/photography\/christmas\/christmas-160\.jpg"[\s\S]*?class="listing-tile__title">Atelierul lui Moș Crăciun<\/span>/);
     assert.doesNotMatch(photography, /class="coming-soon/);
+    assert.doesNotMatch(photography, /photography\/family\//);
+    for (const cover of ["weddings-gallery/weddings-2026-48.jpg", "portraits-gallery/portraits-2026-29.jpg", "produse-gallery/produse-2026-08.jpg", "events-films-cover.jpg"]) {
+        assert.ok(photography.includes(`src="../images/brand/photography/${cover}"`), cover);
+    }
 
+    for (const [slug, count] of [["weddings", 50], ["portraits", 50], ["produse", 29]]) {
+        const page = await readFile(path.join(projectRoot, "dist", "photography", slug, "index.html"), "utf8");
+        const photos = [...page.matchAll(new RegExp(`src="../../images/brand/photography/${slug}-gallery/${slug}-2026-\\d{2}\\.jpg"[^>]*width="\\d+" height="\\d+"`, "g"))];
+        assert.equal(photos.length, count, slug);
+        for (let i = 1; i <= count; i++) {
+            const name = `${slug}-2026-${String(i).padStart(2, "0")}.jpg`;
+            assert.ok(page.includes(`src="../../images/brand/photography/${slug}-gallery/${name}"`), name);
+            await assert.doesNotReject(readFile(path.join(projectRoot, "dist/images/brand/photography", `${slug}-gallery`, name)));
+        }
+    }
     const weddings = await readFile(path.join(projectRoot, "dist/photography/weddings/index.html"), "utf8");
-    const weddingImages = [...weddings.matchAll(/<img src="\.\.\/\.\.\/images\/brand\/photography\/weddings\/wedding-\d{2}\.jpg" alt="Wedding photography" width="\d+" height="\d+" loading="lazy" decoding="async"\/>/g)];
-    assert.equal(weddingImages.length, 50);
-    assert.match(weddings, /wedding-01\.jpg" alt="Wedding photography" width="1066" height="1600"/);
-    assert.match(weddings, /wedding-02\.jpg" alt="Wedding photography" width="1600" height="1066"/);
-    for (let i = 1; i <= 50; i++) {
-        const name = `wedding-${String(i).padStart(2, "0")}.jpg`;
-        assert.ok(weddings.includes(`src="../../images/brand/photography/weddings/${name}"`), name);
-        await assert.doesNotReject(readFile(path.join(projectRoot, "dist/images/brand/photography/weddings", name)));
+    for (const slug of ["weddings", "portraits", "events-films"]) {
+        const category = await readFile(path.join(projectRoot, "dist", "photography", slug, "index.html"), "utf8");
+        assert.match(category, /class="landing-detail landing-detail--films"/);
+        assert.doesNotMatch(category, /class="landing-detail__image"/);
+    }
+    assert.match(weddings, /weddings-2026-02\.jpg[\s\S]*?reel-DMA9rvKoJFa\.mp4[\s\S]*?weddings-2026-03\.jpg/);
+    assert.match(weddings, /weddings-2026-08\.jpg[\s\S]*?reel-DMS2ZhVsopw\.mp4[\s\S]*?weddings-2026-09\.jpg/);
+    assert.doesNotMatch(weddings, /photography\/weddings\/wedding-\d{2}\.jpg/);
+    const events = await readFile(path.join(projectRoot, "dist/photography/events-films/index.html"), "utf8");
+    for (const id of ["DMA9rvKoJFa", "DfKnzpzRYV7", "DYr9MVHs0xo", "DMS2ZhVsopw"]) {
+        assert.ok(events.includes(`src="../../videos/reel-${id}.mp4"`), id);
     }
 
     for (const [slug, ids] of [
@@ -208,7 +231,6 @@ test("builds a self-contained static site with every current route", async () =>
     assert.match(detail, /<a class="chapter-tile" href="\.\.\/\.\.\/photography\/craciun\/">\s*<img src="\.\.\/\.\.\/images\/brand\/photography\/christmas\/christmas-160\.jpg" alt="Crăciun"/);
     assert.match(detail, /class="chapter-tile__title">Atelierul lui Moș Crăciun<\/span>/);
     assert.match(detail, /href="\.\.\/\.\.\/css\/studio\.css\?v=[a-f0-9]{12}"/);
-    assert.match(detail, /src="\.\.\/\.\.\/images\/brand\/photography\/weddings\.jpg"/);
     assert.match(detail, /class="text-link__icon text-link__icon--leading"><svg class="arrow-icon arrow-icon--left"/);
 
     const booking = await readFile(path.join(projectRoot, "dist/programari/index.html"), "utf8");
