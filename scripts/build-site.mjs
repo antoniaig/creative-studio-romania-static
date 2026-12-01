@@ -382,15 +382,27 @@ function listingPage({ title, eyebrow, description, items, comingSoon = false })
     return body;
 }
 
-function detailPage(item, group) {
+function relatedSection(slug, group, root) {
     const parentPath = group === "photography" ? "photography/" : "creations/";
     const parentLabel = group === "photography" ? "Photo by M" : "The Creations by G";
     const siblings = (group === "photography" ? [...photographyChapters, christmasChapter, ...filmCategories] : creationCollections)
-        .filter((related) => related.slug !== item.slug)
+        .filter((related) => related.slug !== slug)
         .map((related) => ({ ...related, path: `${group}/${related.slug}/` }));
+    return `<section class="detail-related content-section">
+        <div class="section-heading">
+            <div><p class="eyebrow eyebrow--dark">${group === "photography" ? "PHOTOGRAPHY CHAPTERS" : "THE COLLECTIONS"}</p>
+                <h2>More from <em>${escapeHtml(parentLabel)}.</em></h2></div>
+            <a class="text-link" href="${root}${parentPath}">VIEW ALL <span class="text-link__icon">${arrowIcon()}</span></a>
+        </div>
+        <div class="chapter-grid">${siblings.map((related) => chapterTile(related, root)).join("\n            ")}</div>
+    </section>`;
+}
+
+function detailPage(item, group) {
+    const parentPath = group === "photography" ? "photography/" : "creations/";
+    const parentLabel = group === "photography" ? "Photo by M" : "The Creations by G";
     const reels = group === "photography" && ["weddings", "events-films"].includes(item.slug) ? weddingReels : item.reels;
     const galleryPhotos = group === "photography" ? photoGalleries[item.slug] : undefined;
-    const isWedding = group === "photography" && item.slug === "weddings";
     const depth = 2;
     const root = rootPrefix(depth);
     return `<main class="landing-page${reels || galleryPhotos ? " film-catalog" : ""}">
@@ -408,22 +420,15 @@ function detailPage(item, group) {
     </section>
     ${galleryPhotos ? `<section class="film-gallery content-section" aria-label="${escapeHtml(item.title)} photo gallery">
         <div class="christmas-gallery__grid">${galleryPhotos.map(({ photo, width, height }, index) => {
-            const reelIndex = isWedding && index % 2 === 1 ? (index - 1) / 2 : -1;
-            const reel = weddingReels[reelIndex];
+            const reelIndex = index % 2 === 1 ? (index - 1) / 2 : -1;
+            const reel = reels?.[reelIndex];
             return `<figure class="christmas-gallery__item"><img src="${root}images/brand/photography/${item.slug}-gallery/${photo}" alt="${escapeHtml(item.title)} photography" width="${width}" height="${height}" loading="lazy" decoding="async"/></figure>${reel ? galleryReel(`reel-${reel}`, `photography/reels/${reel}.jpg`, `${item.title}, videoclip ${reelIndex + 1}`, { caption: item.title }) : ""}`;
-        }).join("\n            ")}</div>
+        }).join("\n            ")}${(reels ?? []).slice(Math.floor(galleryPhotos.length / 2)).map((id, index) => galleryReel(`reel-${id}`, `photography/reels/${id}.jpg`, `${item.title}, videoclip ${Math.floor(galleryPhotos.length / 2) + index + 1}`, { caption: item.title })).join("\n            ")}</div>
     </section>` : ""}
-    ${reels && !isWedding ? `<section class="film-gallery content-section" aria-label="Videoclipuri ${escapeHtml(item.title)}">
+    ${reels && !galleryPhotos ? `<section class="film-gallery content-section" aria-label="Videoclipuri ${escapeHtml(item.title)}">
         <div class="christmas-gallery__grid christmas-gallery__grid--films">${reels.map((id, index) => galleryReel(`reel-${id}`, `photography/reels/${id}.jpg`, `${item.title}, videoclip ${index + 1}`, { caption: item.title })).join("\n            ")}</div>
     </section>` : ""}
-    <section class="detail-related content-section">
-        <div class="section-heading">
-            <div><p class="eyebrow eyebrow--dark">${group === "photography" ? "PHOTOGRAPHY CHAPTERS" : "THE COLLECTIONS"}</p>
-                <h2>More from <em>${escapeHtml(parentLabel)}.</em></h2></div>
-            <a class="text-link" href="${root}${parentPath}">VIEW ALL <span class="text-link__icon">${arrowIcon()}</span></a>
-        </div>
-        <div class="chapter-grid">${siblings.map((related) => chapterTile(related, root)).join("\n            ")}</div>
-    </section>
+    ${relatedSection(item.slug, group, root)}
 </main>`;
 }
 
@@ -594,6 +599,7 @@ function christmasGalleryPage() {
     <div class="christmas-gallery content-section">
         ${christmasEditions.map(christmasEditionSection).join("\n        ")}
     </div>
+    ${relatedSection("craciun", "photography", "../../")}
 </main>`;
 }
 

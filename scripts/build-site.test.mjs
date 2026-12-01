@@ -128,6 +128,16 @@ test("builds a self-contained static site with every current route", async () =>
         assert.ok(weddings.indexOf(galleries.weddings[index].photo) < weddings.indexOf(`reel-${id}.mp4`));
         assert.ok(weddings.indexOf(`reel-${id}.mp4`) < weddings.indexOf(galleries.weddings[index + 1].photo));
     }
+    for (const [slug, ids] of [["produse", ["DJZbSnjtHJC", "DQ9iZ8OjN8O"]], ["diverse-tematici", ["DeUH1OvoFE8"]]]) {
+        const page = await readFile(path.join(projectRoot, "dist", "photography", slug, "index.html"), "utf8");
+        const gallery = page.match(/<section class="film-gallery content-section"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? "";
+        for (const [index, id] of ids.entries()) {
+            const video = gallery.indexOf(`reel-${id}.mp4`);
+            assert.ok(video > gallery.indexOf(galleries[slug][index * 2 + 1].photo));
+            assert.ok(video < gallery.indexOf(galleries[slug][index * 2 + 2].photo));
+        }
+        assert.equal((page.match(/<section class="film-gallery content-section"/g) ?? []).length, 1);
+    }
     assert.doesNotMatch(weddings, /photography\/weddings\/wedding-\d{2}\.jpg/);
     const events = await readFile(path.join(projectRoot, "dist/photography/events-films/index.html"), "utf8");
     for (const id of ["DMA9rvKoJFa", "DfKnzpzRYV7", "DYr9MVHs0xo", "DMS2ZhVsopw"]) {
@@ -160,6 +170,11 @@ test("builds a self-contained static site with every current route", async () =>
     }
 
     const christmas = await readFile(path.join(projectRoot, "dist/photography/craciun/index.html"), "utf8");
+    const christmasRelated = christmas.match(/<section class="detail-related content-section">[\s\S]*?<\/section>/)?.[0] ?? "";
+    for (const slug of ["weddings", "portraits", "events-films", "paste", "produse", "couple", "diverse-tematici"]) {
+        assert.ok(christmasRelated.includes(`href="../../photography/${slug}/"`), slug);
+    }
+    assert.doesNotMatch(christmasRelated, /photography\/(?:craciun|family)\//);
     assert.match(christmas, /href="\.\.\/\.\.\/programari\/"/);
     assert.equal((christmas.match(/src="\.\.\/\.\.\/images\/brand\/photography\/christmas\/gallery-/g) || []).length, 6);
     for (let i = 1; i <= 6; i++) {
