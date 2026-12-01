@@ -70,6 +70,9 @@ test("builds a self-contained static site with every current route", async () =>
     assert.match(heroPreview, /2025[\s\S]*?Crăciun 2026/);
     assert.match(heroPreview, /href="\.\/photography\/craciun\/">VEZI CATALOGUL/);
     assert.match(home, /<a class="hero-seasonal" href="\.\/programari\/">[\s\S]*?Ședință foto de Crăciun[\s\S]*?REZERVĂ ACUM/);
+    assert.match(home, /class="hero-seasonal__label">Atelierul lui Moș Crăciun<\/span>/);
+    assert.match(home, /PHOTO BY M · Atelierul lui Moș Crăciun/);
+    assert.doesNotMatch(home, /O POVESTE DE IARNĂ/);
     assert.match(home, /href="\.\/photography\/craciun\/"/);
     assert.match(home, /src="\.\/images\/brand\/photography\/christmas\/christmas-160\.jpg"/);
     assert.match(home, /class="circle-arrow" aria-hidden="true"><svg class="arrow-icon"/);
@@ -204,7 +207,8 @@ test("builds a self-contained static site with every current route", async () =>
         "1", "DfZ71qNoxxL", "3", "DC1w8u8MWu3", "DDIDCByK6p7", "DDKXqF4qkxH", "DDPv2_7o1yr", "DDR-UDsIRL_",
         "DDaBSjmoqjv", "DDcgBsHom6s", "DDhfAj1IJ24", "DD7LTAAo3Jt", "DD9p5HRIA4B", "2", "DBjWPZkopSE", "C0APmDhMmsC", "ClZpElZjWQA"
     ];
-    assert.match(christmas, /O POVESTE DE IARNĂ[\s\S]*?Atelierul lui <em>Moș Crăciun<\/em>[\s\S]*?Artă\. Emoție\. Amintiri\.[\s\S]*?Crăciun 2026 · În curând/);
+    assert.match(christmas, /<p class="eyebrow">Atelierul lui Moș Crăciun<\/p>[\s\S]*?Atelierul lui <em>Moș Crăciun<\/em>[\s\S]*?Artă\. Emoție\. Amintiri\.[\s\S]*?Crăciun 2026 · În curând/);
+    assert.doesNotMatch(christmas, /O POVESTE DE IARNĂ/);
     assert.match(christmas, /&amp;family=Great%20Vibes&amp;family=Jost/);
     assert.match(christmas, /<\/section>\s*<nav class="christmas-years content-section"[^>]*>\s*<a href="#craciun-2025">2025<\/a>\s*<a href="#craciun-2024">2024<\/a>\s*<a href="#craciun-2023">2023<\/a>\s*<a href="#craciun-2022">2022<\/a>\s*<\/nav>\s*<div class="christmas-gallery content-section">\s*<section class="christmas-edition" id="craciun-2025"/);
     for (const year of [2025, 2024, 2023, 2022]) {

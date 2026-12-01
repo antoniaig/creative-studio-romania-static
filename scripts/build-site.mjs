@@ -113,7 +113,7 @@ const photographyChapters = allPhotographyChapters.filter((item) => !item.hidden
 
 const christmasChapter = {
     slug: "craciun",
-    number: "O POVESTE DE IARNĂ",
+    number: "Atelierul lui Moș Crăciun",
     title: "Atelierul lui Moș Crăciun",
     cardTitle: "Atelierul lui Moș Crăciun",
     description: "Momente calde și amintiri de Crăciun.",
@@ -461,7 +461,7 @@ function homePage() {
                     <a class="button button--outline" href="${root}about/">POVESTEA NOASTRĂ</a>
                 </div>
                 <a class="hero-seasonal" href="${root}programari/">
-                    <span><span class="hero-seasonal__label">O POVESTE DE IARNĂ</span><strong>Ședință foto de Crăciun</strong></span>
+                    <span><span class="hero-seasonal__label">Atelierul lui Moș Crăciun</span><strong>Ședință foto de Crăciun</strong></span>
                     <span class="hero-seasonal__action">REZERVĂ ACUM <span aria-hidden="true">→</span></span>
                 </a>
             </div>
@@ -502,7 +502,7 @@ function homePage() {
     </section>
     <section class="christmas-feature content-section" aria-labelledby="christmas-feature-title" lang="ro">
         <div class="christmas-feature__copy">
-            <p class="eyebrow eyebrow--dark">PHOTO BY M · O POVESTE DE IARNĂ</p>
+            <p class="eyebrow eyebrow--dark">PHOTO BY M · Atelierul lui Moș Crăciun</p>
             <h2 id="christmas-feature-title">Magia Crăciunului, <em>în imagini.</em></h2>
             <p>Momente calde, zâmbete și amintiri de păstrat.</p>
             <a class="text-link" href="${root}photography/craciun/">DESCOPERĂ GALERIA <span class="text-link__icon">${arrowIcon()}</span></a>
@@ -591,7 +591,7 @@ function christmasGalleryPage() {
     <section class="christmas-announcement content-section" aria-labelledby="christmas-announcement-title">
         <div class="christmas-announcement__content">
             <div>
-                <p class="eyebrow">O POVESTE DE IARNĂ</p>
+                <p class="eyebrow">Atelierul lui Moș Crăciun</p>
                 <h1 id="christmas-announcement-title">Atelierul lui <em>Moș Crăciun</em></h1>
                 <p class="christmas-announcement__intro">Artă. Emoție. Amintiri.</p>
                 <p class="christmas-announcement__intro">Crăciun 2026 · În curând. Până pregătim noul decor, retrăiește magia din 2025.</p>
