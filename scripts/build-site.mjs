@@ -311,9 +311,9 @@ function footer(prefix) {
     <div class="footer-bottom content-section">
         <span>© ${new Date().getFullYear()} ZVON STUDIO</span>
         <span>ARTĂ. EMOȚIE. AMINTIRI.</span>
-        <a href="${root}contact/">CONTACTEAZĂ STUDIOUL</a>
-        <a class="footer-credit" href="https://www.instagram.com/atryva.studio/" target="_blank" rel="noopener noreferrer" aria-label="Created by ATRYVA Digital Creative Studio. Visit Instagram">
-            <span class="footer-credit__label">CREATED BY</span>
+        <a href="${root}contact/">CONTACTEAZĂ-NE</a>
+        <a class="footer-credit" href="https://www.instagram.com/atryva.studio/" target="_blank" rel="noopener noreferrer" aria-label="Made with love by ATRYVA Digital Creative Studio. Visit Instagram">
+            <span class="footer-credit__label">MADE WITH ❤️ BY</span>
             <span class="footer-credit__brand">
                 <svg viewBox="0 0 48 42" fill="none" aria-hidden="true"><path fill="currentColor" d="M5 39h8v-.7l-3.1-.6L23 10l13 27.7-3 .6v.7h11v-.7l-2.5-.6L24 3 7.5 37.7 5 38.3z"/><path d="M2 29c7-9 15-10 24-8 8 2 14 3 20-2M14 25h20"/></svg>
                 <span class="footer-credit__wordmark">ATRYVA<small>DIGITAL CREATIVE STUDIO</small></span>
