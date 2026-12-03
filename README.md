@@ -59,8 +59,7 @@ variables in the Vercel project settings, then redeploy.
   optimized images in their respective `public/images/brand/photography/*-gallery/`
   folders, listed with image dimensions in `scripts/photo-galleries.json`.
   The images are stored locally; changes in Google Drive require a new import.
-- The newsletter link directs visitors to Contact; subscription storage and
-  delivery are not implemented.
+- Newsletter subscription storage and delivery are not implemented.
 - `programari/` embeds the Cal.com booking pages listed in `bookingSessions`
   in `scripts/build-site.mjs`. It currently displays the seasonal Little,
   Signature and Grand packages. Availability, duration, booking fields and

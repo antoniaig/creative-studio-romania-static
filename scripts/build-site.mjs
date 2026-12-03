@@ -305,13 +305,11 @@ function footer(prefix) {
         <div class="footer-newsletter">
             <p class="footer-label">VEȘTI DIN STUDIO</p>
             <p>Din când în când, vești despre povești, creații și lucrurile pe care le iubim.</p>
-            <a class="footer-newsletter__link" href="${root}contact/">SCRIE-NE PENTRU A TE ÎNSCRIE <span aria-hidden="true">↗</span></a>
         </div>
     </div>
     <div class="footer-bottom content-section">
         <span>© ${new Date().getFullYear()} ZVON STUDIO</span>
         <span>ARTĂ. EMOȚIE. AMINTIRI.</span>
-        <a href="${root}contact/">CONTACTEAZĂ-NE</a>
         <a class="footer-credit" href="https://www.instagram.com/atryva.studio/" target="_blank" rel="noopener noreferrer" aria-label="Made with love by ATRYVA Digital Creative Studio. Visit Instagram">
             <span class="footer-credit__label">MADE WITH ❤️ BY</span>
             <span class="footer-credit__brand">

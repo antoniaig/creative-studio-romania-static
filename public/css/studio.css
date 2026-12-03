@@ -258,7 +258,7 @@ img { display: block; max-width: 100%; }
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.4fr; gap: 40px; padding-top: 65px; padding-bottom: 55px; }
 .footer-brand p, .footer-newsletter p:not(.footer-label) { font: 18px/1.5 var(--serif); }
 .footer-newsletter p:not(.footer-label) { margin: 0 0 18px; }
-.footer-location, .footer-label, .footer-bottom, .footer-newsletter__link { font-size: 9px; letter-spacing: .14em; }
+.footer-location, .footer-label, .footer-bottom { font-size: 9px; letter-spacing: .14em; }
 .footer-label { margin: 0 0 14px; color: #cfa979; }
 .footer-column nav, .footer-social { display: flex; flex-direction: column; gap: 10px; }
 .footer-social .footer-label { margin-bottom: 4px; }
