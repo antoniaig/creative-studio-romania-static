@@ -60,6 +60,7 @@ test("builds a self-contained static site with every current route", async () =>
     assert.match(home, /© \d{4} ZVON STUDIO/);
     assert.match(home, /class="footer-location">ROMÂNIA<\/span>/);
     assert.match(home, /<a class="footer-credit" href="https:\/\/www\.instagram\.com\/atryva\.studio\/" target="_blank" rel="noopener noreferrer" aria-label="Created by ATRYVA Digital Creative Studio\. Visit Instagram">[\s\S]*?ATRYVA<small>DIGITAL CREATIVE STUDIO<\/small>[\s\S]*?<\/a>/);
+    assert.match(home, /CONTACTEAZĂ STUDIOUL<\/a>\s*<a class="footer-credit"/);
     assert.doesNotMatch(home, /AVAILABLE WORLDWIDE/);
     assert.match(home, /aria-label="Secțiunile paginii principale"/);
     assert.match(home, /<dialog[^>]+id="video-dialog"[^>]+>[\s\S]*?<video[^>]+src="\.\/videos\/christmas-reel-1\.mp4"/);

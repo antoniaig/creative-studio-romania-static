@@ -264,7 +264,7 @@ img { display: block; max-width: 100%; }
 .footer-social .footer-label { margin-bottom: 4px; }
 .footer-column a { font-size: 12px; }
 .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 15px; padding-top: 20px; padding-bottom: 20px; border-top: 1px solid #ffffff26; }
-.footer-credit { display: inline-flex; align-items: center; gap: 8px; transition: color .2s ease; }
+.footer-credit { position: relative; top: -6px; display: inline-flex; align-items: center; gap: 8px; transition: color .2s ease; }
 .footer-credit:hover { color: #fff3df; }
 .footer-credit__label { color: #cfa979; font-size: 8px; }
 .footer-credit__brand { display: inline-flex; align-items: center; gap: 5px; color: #e6c69d; }
