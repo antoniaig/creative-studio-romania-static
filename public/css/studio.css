@@ -264,6 +264,14 @@ img { display: block; max-width: 100%; }
 .footer-social .footer-label { margin-bottom: 4px; }
 .footer-column a { font-size: 12px; }
 .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 15px; padding-top: 20px; padding-bottom: 20px; border-top: 1px solid #ffffff26; }
+.footer-credit { display: inline-flex; align-items: center; gap: 8px; transition: color .2s ease; }
+.footer-credit:hover { color: #fff3df; }
+.footer-credit__label { color: #cfa979; font-size: 8px; }
+.footer-credit__brand { display: inline-flex; align-items: center; gap: 5px; color: #e6c69d; }
+.footer-credit__brand svg { width: 27px; height: 24px; overflow: visible; }
+.footer-credit__brand svg path:not([fill]) { stroke: currentColor; stroke-width: .8; stroke-linecap: round; }
+.footer-credit__wordmark { font: 11px/1 var(--serif); letter-spacing: .2em; }
+.footer-credit__wordmark small { display: block; margin-top: 4px; font: 5px/1 var(--sans); letter-spacing: .16em; }
 .video-dialog { width: min(850px, 90vw); padding: 30px; border: 1px solid #c49a64; background: #291d17; }
 .video-dialog--portrait { width: min(440px, 92vw); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; padding: 42px 10px 10px; }
 .video-dialog::backdrop { background: #000c; }
